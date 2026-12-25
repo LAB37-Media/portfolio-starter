@@ -1,7 +1,7 @@
 ---
 import Button from "~/components/ui/Button.astro";
 import Photo from "~/components/ui/Photo.astro";
-import { CONTACT } from "~/data/site";
+import { CONTACT, DEMO_ORIGIN } from "~/data/site";
 import { photo } from "~/data/work";
 import { contactPath, type Lang, type ServicePage, t } from "~/i18n";
 
@@ -25,12 +25,12 @@ const d = t(lang).close;
     <div>
       <h2 class:list={["display max-w-[16ch]", compact ? "text-h2" : "text-hero"]}>{d.title}</h2>
       {!compact && <p class="mt-6 max-w-[44ch] text-lede">{d.body}</p>}
-      <div class="mt-9 flex flex-col gap-1">
+      {Astro.site?.origin !== DEMO_ORIGIN && <div class="mt-9 flex flex-col gap-1">
         {CONTACT.phone && <a href={`tel:${CONTACT.phone}`} class="display inline-flex min-h-11 w-fit items-center text-h3 tabular-nums transition-colors duration-300 hover:text-signal-ink">
           {CONTACT.phoneDisplay}
         </a>}
         <a href={`mailto:${CONTACT.email}`} class="link inline-flex min-h-11 w-fit items-center text-[17px]">{CONTACT.email}</a>
-      </div>
+      </div>}
       <Button href={contactPath(lang, service)} arrow class="mt-8">{service ? t(lang).uses[service].cta : d.cta}</Button>
     </div>
   </div>

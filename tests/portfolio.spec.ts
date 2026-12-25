@@ -71,13 +71,20 @@ test("the archive stays paused after scrolling away and respects reduced motion"
       .locator("[data-drift-track]")
       .first()
       .evaluate((el) => el.style.transform);
-  await control.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  // Motion starts when the photos enter the viewport, even if the button is already visible.
+  const archive = page.locator("[data-drift]");
+  const showArchive = async () => {
+    await archive.scrollIntoViewIfNeeded();
+    await expect(archive).toBeInViewport();
+  };
+  await showArchive();
   await expect.poll(position).toMatch(/translateY\(-/);
   await control.click();
   await expect(control).toHaveAccessibleName("Play archive");
   const before = await position();
   await page.locator("h1").scrollIntoViewIfNeeded();
-  await control.scrollIntoViewIfNeeded();
+  await expect(archive).not.toBeInViewport();
+  await showArchive();
   await page.evaluate(
     () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
   );

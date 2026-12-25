@@ -3,7 +3,7 @@ import { Font } from "astro:assets";
 import SiteFooter from "~/components/site/SiteFooter.astro";
 import SiteHeader from "~/components/site/SiteHeader.astro";
 import { business } from "~/data/schema";
-import { BRAND } from "~/data/site";
+import { BRAND, DEMO_ORIGIN } from "~/data/site";
 import { DEFAULT_LANG, type Lang, LOCALE_TAG, LOCALES, path, type RouteKey } from "~/i18n";
 import "~/styles/global.css";
 
@@ -39,6 +39,7 @@ const {
 } = Astro.props;
 if (!Astro.site) throw new Error("set `site` in astro.config");
 const site = Astro.site;
+const demo = site.origin === DEMO_ORIGIN;
 const pathIn = (l: Lang) => alternates?.[l] ?? path(l, route);
 const href = (l: Lang) => new URL(pathIn(l), site).href;
 ---
@@ -49,7 +50,7 @@ const href = (l: Lang) => new URL(pathIn(l), site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle ? title : `${title} | ${BRAND}`}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(demo || noindex) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={href(lang)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -57,7 +58,7 @@ const href = (l: Lang) => new URL(pathIn(l), site).href;
     <meta property="og:url" content={href(lang)} />
     <meta property="og:image" content={new URL("/cover.jpg",site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify([business(site,lang),...jsonLd]).replaceAll("<","\\u003c")} />
+    {!demo && <script type="application/ld+json" set:html={JSON.stringify([business(site,lang),...jsonLd]).replaceAll("<","\\u003c")} />}
     <meta property="og:locale" content={LOCALE_TAG[lang].replace("-", "_")} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={href(l)} />)}
     <link rel="alternate" hreflang="x-default" href={href(DEFAULT_LANG)} />

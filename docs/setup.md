@@ -16,6 +16,12 @@ For a first project, replace `src/assets/work/coil0.jpg` with a landscape cover 
 
 Use H.264 MP4s in [public/video](../public/video). Each motion project has a full clip and a smaller muted preview, for example `coil.mp4` and `coil-loop.mp4`. The homepage plays `reel.mp4` on larger screens when the visitor allows motion and data saving is off. Keep the first frame close to the cover image.
 
+## Static demo
+
+The [Phase Studio demo](https://portfolio.lab37.io/en) uses `PORTFOLIO_DEMO=1 pnpm check`. This builds the pages with the demo URLs, hides the sample email address, disables email delivery and asks search engines to skip the site.
+
+For the demo, publish only `dist/client` as static assets. Append `review.js` and `review.css` on separate lines in `dist/client/.assetsignore`. Use a separate Worker with no server entry point or database. The regular deployment below includes the private review service.
+
 ## Publish on Cloudflare Workers
 
 1. Set `SITE` to your HTTPS origin and change the demo inbox in [site.ts](../src/data/site.ts). Pick a unique Worker name in [wrangler.jsonc](../wrangler.jsonc).

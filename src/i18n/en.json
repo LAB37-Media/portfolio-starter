@@ -17,6 +17,7 @@
     "stills": "Stills"
   },
   "footer": {
+    "template": "Site template",
     "contact": "Contact",
     "location": "Studio",
     "country": "Sweden",

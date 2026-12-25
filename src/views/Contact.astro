@@ -2,7 +2,7 @@
 import ContactForm from "~/components/contact/ContactForm.astro";
 import PageHero from "~/components/site/PageHero.astro";
 import Photo from "~/components/ui/Photo.astro";
-import { BRAND, CONTACT } from "~/data/site";
+import { BRAND, CONTACT, DEMO_ORIGIN, REPOSITORY } from "~/data/site";
 import { photo } from "~/data/work";
 import { type Lang, t } from "~/i18n";
 import Base from "~/layouts/Base.astro";
@@ -11,9 +11,10 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const { contact: d } = t(lang);
+const { contact: d, footer } = t(lang);
+const demo = Astro.site?.origin === DEMO_ORIGIN;
 const rows: { label: string; value: string }[] = [
-  { label: d.replyLabel, value: d.reply },
+  ...(demo ? [] : [{ label: d.replyLabel, value: d.reply }]),
   { label: d.locationLabel, value: `${CONTACT.city}, ${t(lang).footer.country}` },
 ];
 ---
@@ -35,9 +36,9 @@ const rows: { label: string; value: string }[] = [
             </div>
           ))}
           <div class="flex min-h-11 flex-wrap items-baseline gap-x-3 pt-3">
-            <dt class="label shrink-0">{d.emailLabel}</dt>
+            <dt class="label shrink-0">{demo ? footer.template : d.emailLabel}</dt>
             <span aria-hidden="true" class="min-w-6 flex-1 -translate-y-[3px] border-b border-dotted border-field-edge"></span>
-            <dd class="shrink-0 text-[15px]"><a href={`mailto:${CONTACT.email}`} class="link">{CONTACT.email}</a></dd>
+            <dd class="shrink-0 text-[15px]"><a href={demo ? REPOSITORY : `mailto:${CONTACT.email}`} class="link">{demo ? "GitHub ↗" : CONTACT.email}</a></dd>
           </div>
           {CONTACT.phone && <div class="flex justify-between gap-3"><dt class="label">{d.phoneLabel}</dt><dd><a class="link" href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></dd></div>}
         </dl>

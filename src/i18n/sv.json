@@ -17,6 +17,7 @@
     "stills": "Foto"
   },
   "footer": {
+    "template": "Webbmall",
     "contact": "Kontakt",
     "location": "Studio",
     "country": "Sverige",

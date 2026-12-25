@@ -1,5 +1,5 @@
 ---
-import { BRAND, CONTACT } from "~/data/site";
+import { BRAND, CONTACT, DEMO_ORIGIN, REPOSITORY } from "~/data/site";
 import { type Lang, path, type RouteKey, t } from "~/i18n";
 import Wordmark from "./Wordmark.astro";
 
@@ -8,6 +8,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const d = t(lang);
+const demo = Astro.site?.origin === DEMO_ORIGIN;
 // Evaluated at build. The pages are static, so the year refreshes on the next deploy, which is
 // close enough for a copyright line and beats a literal nobody remembers to bump.
 const year = new Date().getFullYear();
@@ -27,9 +28,9 @@ const row =
     <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
       <Wordmark class="col-span-2 h-auto w-36 md:col-span-1 md:w-full md:max-w-44" />
       <div class="col-span-2 md:col-span-1">
-        <h2 class="label mb-3">{d.footer.contact}</h2>
+        <h2 class="label mb-3">{demo ? d.footer.template : d.footer.contact}</h2>
         <ul class:list={["text-[15px] text-ink-muted", row]}>
-          <li><a href={`mailto:${CONTACT.email}`} class="link">{CONTACT.email}</a></li>
+          <li><a href={demo ? REPOSITORY : `mailto:${CONTACT.email}`} class="link">{demo ? "GitHub ↗" : CONTACT.email}</a></li>
           {CONTACT.phone && <li><a href={`tel:${CONTACT.phone}`} class="link">{CONTACT.phoneDisplay}</a></li>}
         </ul>
       </div>

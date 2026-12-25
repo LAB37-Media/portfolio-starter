@@ -1,11 +1,11 @@
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, envField, fontProviders } from "astro/config";
-import { SITE } from "./src/data/site.ts";
+import { DEMO_ORIGIN, SITE } from "./src/data/site.ts";
 
 export default defineConfig({
   // Canonicals, the sitemap, hreflang and share images all use one origin.
-  site: SITE,
+  site: process.env.PORTFOLIO_DEMO === "1" ? DEMO_ORIGIN : SITE,
   trailingSlash: "never",
   build: { format: "file", inlineStylesheets: "always" },
   devToolbar: { enabled: false },

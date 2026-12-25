@@ -3,7 +3,7 @@ import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
 import Button from "~/components/ui/Button.astro";
 import Icon from "~/components/ui/Icon.astro";
 import { packageOptions } from "~/data/pricing";
-import { CONTACT } from "~/data/site";
+import { CONTACT, DEMO_ORIGIN } from "~/data/site";
 import { type Lang, serviceOptions, t } from "~/i18n";
 import Field from "./Field.astro";
 
@@ -12,7 +12,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const d = t(lang).contact.form;
-const demo = !PUBLIC_TURNSTILE_SITE_KEY;
+const demo = !PUBLIC_TURNSTILE_SITE_KEY || Astro.site?.origin === DEMO_ORIGIN;
 const packages = packageOptions(t(lang).pricing);
 const options = [...packages, ...serviceOptions(lang)];
 const control =
@@ -21,7 +21,7 @@ const control =
 <div data-contact lang={lang} id="enquiry">
   <form
     data-contact-form
-    data-sitekey={PUBLIC_TURNSTILE_SITE_KEY}
+    data-sitekey={demo ? "" : PUBLIC_TURNSTILE_SITE_KEY}
     data-sending={d.sending}
     method="post"
     novalidate
@@ -82,9 +82,9 @@ const control =
 
     <div class="flex flex-wrap items-center gap-5">
       <Button type="submit" arrow data-submit disabled>{d.submit}</Button>
-      <p data-form-error role="alert" class="hidden max-w-[44ch] text-[14px] text-danger-ink">
+      {!demo && <p data-form-error role="alert" class="hidden max-w-[44ch] text-[14px] text-danger-ink">
         {d.errSend} <a class="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
-      </p>
+      </p>}
     </div>
   </form>
 

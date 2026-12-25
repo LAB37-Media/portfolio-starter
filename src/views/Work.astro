@@ -1,0 +1,85 @@
+---
+import CaseTileScript from "~/components/scripts/CaseTileScript.astro";
+import CloseBand from "~/components/site/CloseBand.astro";
+import PageHero from "~/components/site/PageHero.astro";
+import Icon from "~/components/ui/Icon.astro";
+import Photo from "~/components/ui/Photo.astro";
+import CaseTile from "~/components/work/CaseTile.astro";
+import PhotoViewer from "~/components/work/PhotoViewer.astro";
+import { archiveNames, cases } from "~/data/cases";
+import { photo } from "~/data/work";
+import { type Lang, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const captions = d.photos as Record<string, string>;
+const archive = archiveNames(captions);
+const groups = (["motion", "stills"] as const).map((key) => ({
+  key,
+  title: d.work.groups[key],
+  items: cases.filter((c) => c.group === key),
+}));
+---
+<Base lang={lang} route="work" title={d.work.title} description={d.work.intro}>
+  <PageHero title={d.work.title} intro={d.work.intro}>
+    <a href="#arkiv" class="link mt-4 inline-flex min-h-11 items-center gap-2 text-[15px]">
+      {d.work.archiveTitle} ({archive.length})
+      <Icon name="arrow-right" class="size-4 rotate-90" />
+    </a>
+  </PageHero>
+
+  {/* The archive shortcut needs the real height of both groups and the photo columns from first paint.
+      The images themselves remain lazy. */}
+  {groups.map((g, i) => (
+    <section class="panel">
+      <div class="page py-section">
+        <h2 class="display text-h3">{g.title}</h2>
+        <ul class="mt-10 grid gap-14 md:grid-cols-2 md:gap-x-6 md:gap-y-16">
+          {g.items.map((c, j) => (
+            <li>
+              <CaseTile item={c} lang={lang} priority={i === 0 && j === 0} sizes="(min-width: 768px) 48vw, calc(100vw - 2.75rem)" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section id="arkiv" class="panel">
+    <div class="page py-section">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="display text-h3">{d.work.archiveTitle}</h2>
+        <button type="button" class="link min-h-11 text-[15px]" data-open-gallery hidden>{d.work.gallery}</button>
+      </div>
+      <!-- Masonry by CSS columns: each frame keeps its own aspect, nothing is cropped to a grid. -->
+      <ul class="mt-8 columns-2 gap-3 md:columns-3 md:gap-panel [&>li]:mb-8 [&>li]:break-inside-avoid">
+        {archive.map((name) => {
+          const src = photo(name);
+          return (
+            <li>
+              <figure>
+                <Photo
+                  src={src}
+                  enlarge={d.work.expand}
+                  alt={captions[name] ?? ""}
+                  sizes="(min-width: 768px) 32vw, calc(50vw - 2rem)"
+                  widths={[360, 480, 768]}
+                  class="rounded-field"
+                />
+                <figcaption aria-hidden="true" class="mt-2.5 text-[13px] leading-snug text-ink-faint">{captions[name]}</figcaption>
+              </figure>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <CloseBand lang={lang} compact />
+  <PhotoViewer lang={lang} />
+  <CaseTileScript />
+</Base>

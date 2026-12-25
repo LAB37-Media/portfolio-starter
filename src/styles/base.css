@@ -1,0 +1,85 @@
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-field-edge: var(--field-edge);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-on-signal: var(--on-signal);
+  --color-danger-ink: var(--danger-ink);
+  --font-display: var(--display-family);
+  --font-sans: var(--sans-family);
+  --radius-ui: var(--r-ui);
+  --radius-panel: var(--r-panel);
+  --radius-field: var(--r-field);
+  --spacing-gutter: clamp(1.25rem, 3.8vw, 2.5rem);
+  --text-lede: var(--t-lede);
+  --text-lede--line-height: 1.5;
+  --text-small: 0.9375rem;
+  --text-label: 0.75rem;
+  --text-label--letter-spacing: 0.08em;
+  --text-hero: var(--t-hero);
+  --text-hero--line-height: var(--t-hero-lh);
+  --text-hero--letter-spacing: var(--t-hero-ls);
+  --text-hero--font-weight: 800;
+  --text-h1: var(--t-h1);
+  --text-h1--line-height: var(--t-h1-lh);
+  --text-h1--letter-spacing: var(--t-h1-ls);
+  --text-h1--font-weight: 800;
+  --text-h2: var(--t-h2);
+  --text-h2--line-height: var(--t-h2-lh);
+  --text-h2--letter-spacing: var(--t-h2-ls);
+  --text-h2--font-weight: 800;
+  --text-h3: var(--t-h3);
+  --text-h3--line-height: var(--t-h3-lh);
+  --text-h3--letter-spacing: var(--t-h3-ls);
+  --text-h3--font-weight: 800;
+}
+:root {
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 600ms;
+}
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    color: var(--ink);
+    background: var(--canvas);
+    font-family: var(--sans-family);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+@utility page {
+  margin-inline: auto;
+  max-width: var(--container-page);
+  padding-inline: var(--spacing-gutter);
+  width: 100%;
+}
+@utility below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 860px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* biome-ignore-start lint/complexity/noImportantStyles: respect the reader's preference */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: motion */
+}

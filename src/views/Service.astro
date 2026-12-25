@@ -1,0 +1,26 @@
+---
+import CaseTileScript from "~/components/scripts/CaseTileScript.astro";
+import CloseBand from "~/components/site/CloseBand.astro";
+import PageHero from "~/components/site/PageHero.astro";
+import CaseTile from "~/components/work/CaseTile.astro";
+import { cases } from "~/data/cases";
+import { type Lang, type ServicePage, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+  service: ServicePage;
+}
+const { lang, service } = Astro.props;
+const d = t(lang).uses[service];
+---
+<Base lang={lang} route={service} title={d.title} description={d.intro}>
+ <PageHero title={d.title} intro={d.intro} />
+ <section class="panel">
+  <ul class="page grid gap-10 py-section md:grid-cols-2">
+   {cases.filter(item=>item.group===service).map((item,i)=><li><CaseTile item={item} lang={lang} priority={i===0} sizes="(min-width:768px) 48vw, 94vw" /></li>)}
+  </ul>
+ </section>
+ <CloseBand lang={lang} service={service} compact />
+ <CaseTileScript />
+</Base>

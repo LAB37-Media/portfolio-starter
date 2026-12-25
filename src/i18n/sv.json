@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Phase Studio | Form i rörelse",
+    "description": "Vi gör produktbilder och korta filmer i vår studio i Malmö."
+  },
+  "nav": {
+    "work": "Arbeten",
+    "pricing": "Priser",
+    "about": "Om mig",
+    "contact": "Kontakt",
+    "cta": "Kontakt",
+    "menu": "Meny",
+    "close": "Stäng",
+    "skip": "Till innehållet",
+    "language": "Språk",
+    "motion": "Film",
+    "stills": "Foto"
+  },
+  "footer": {
+    "contact": "Kontakt",
+    "location": "Studio",
+    "country": "Sverige",
+    "rights": "Demowebbplats med fiktiva uppdrag."
+  },
+  "hero": {
+    "headline": "Form i rörelse",
+    "sub": "Vi gör produktbilder och korta filmer i vår studio i Malmö.",
+    "cta": "Se våra arbeten",
+    "pause": "Pausa filmen",
+    "resume": "Spela filmen"
+  },
+  "home": {
+    "workTitle": "Utvalda arbeten",
+    "workCta": "Alla arbeten",
+    "archiveTitle": "Ur arkivet",
+    "archiveCta": "Öppna arkivet",
+    "usesTitle": "I studion",
+    "uses": [
+      {
+        "title": "Film",
+        "body": "En hel rotation på fem sekunder. Vi planerar första och sista bildrutan tillsammans så att filmen kan gå runt utan ett synligt klipp."
+      },
+      {
+        "title": "Foto",
+        "body": "En hel serie för butiken eller en enda bild för omslaget. Skicka måtten på produkten och berätta var bilderna ska synas."
+      }
+    ],
+    "clientsTitle": "Studioserier",
+    "pause": "Pausa listan",
+    "resume": "Starta listan"
+  },
+  "uses": {
+    "motion": {
+      "title": "Film",
+      "intro": "En hel rotation på fem sekunder. Vi planerar första och sista bildrutan tillsammans så att filmen kan gå runt utan ett synligt klipp.",
+      "cta": "Prata film"
+    },
+    "stills": {
+      "title": "Foto",
+      "intro": "En hel serie för butiken eller en enda bild för omslaget. Skicka måtten på produkten och berätta var bilderna ska synas.",
+      "cta": "Prata foto"
+    }
+  },
+  "work": {
+    "title": "Arbeten",
+    "intro": "Två filmer och två bildserier. Längre ner finns våra ljusprov och alternativa vinklar.",
+    "archiveTitle": "Bildarkiv",
+    "film": "Film",
+    "photos": "Bilder",
+    "play": "Spela filmen",
+    "clientLabel": "Kund",
+    "placeLabel": "Plats",
+    "deliveredLabel": "Leverans",
+    "next": "Nästa uppdrag",
+    "all": "Alla arbeten",
+    "groups": {
+      "motion": "Film",
+      "stills": "Foto"
+    },
+    "expand": "Förstora bild",
+    "gallery": "Öppna galleri",
+    "previousPhoto": "Föregående bild",
+    "nextPhoto": "Nästa bild",
+    "closeGallery": "Stäng galleriet"
+  },
+  "cases": {
+    "coil": {
+      "title": "Coil",
+      "deliverables": ["Film i slinga, 5 sekunder"],
+      "summary": "Vi lät kameran följa den orange spiralen. Tre svarta band gör det lätt att se när ett varv är klart.",
+      "coverAlt": "Orange spiral med svarta band"
+    },
+    "tide": {
+      "title": "Tide",
+      "deliverables": ["Film i slinga, 5 sekunder"],
+      "summary": "Varje ring lutar lite mer än den förra. Titta på ljuset som glider över klotet i mitten.",
+      "coverAlt": "Kromade ringar på grönt golv"
+    },
+    "kiln": {
+      "title": "Kiln",
+      "deliverables": ["5 bilder"],
+      "summary": "En hög blå vas, en låg vit och en ännu mindre i orange. Vi flyttade kameran tills färgerna låg kant i kant.",
+      "coverAlt": "Tre vaser i olika storlekar"
+    },
+    "arc": {
+      "title": "Arcade",
+      "deliverables": ["5 bilder"],
+      "summary": "Vi provade flera kamerahöjder längs samma gång. En blå kula visar skalan på de rosa valven.",
+      "coverAlt": "Rosa valv och ett blått klot"
+    }
+  },
+  "photos": {
+    "coil1": "Orange spiral med svarta band · vy 1",
+    "kiln1": "Tre vaser i olika storlekar · vy 1",
+    "tide1": "Kromade ringar på grönt golv · vy 1",
+    "arc1": "Rosa valv och ett blått klot · vy 1",
+    "coil2": "Orange spiral med svarta band · vy 2",
+    "kiln2": "Tre vaser i olika storlekar · vy 2",
+    "tide2": "Kromade ringar på grönt golv · vy 2",
+    "arc2": "Rosa valv och ett blått klot · vy 2",
+    "coil3": "Orange spiral med svarta band · vy 3",
+    "kiln3": "Tre vaser i olika storlekar · vy 3",
+    "tide3": "Kromade ringar på grönt golv · vy 3",
+    "arc3": "Rosa valv och ett blått klot · vy 3",
+    "coil4": "Orange spiral med svarta band · vy 4",
+    "kiln4": "Tre vaser i olika storlekar · vy 4",
+    "tide4": "Kromade ringar på grönt golv · vy 4",
+    "arc4": "Rosa valv och ett blått klot · vy 4",
+    "coil5": "Orange spiral med svarta band · vy 5",
+    "kiln5": "Tre vaser i olika storlekar · vy 5",
+    "tide5": "Kromade ringar på grönt golv · vy 5",
+    "arc5": "Rosa valv och ett blått klot · vy 5",
+    "coil6": "Orange spiral med svarta band · vy 6",
+    "kiln6": "Tre vaser i olika storlekar · vy 6",
+    "tide6": "Kromade ringar på grönt golv · vy 6",
+    "arc6": "Rosa valv och ett blått klot · vy 6",
+    "coil7": "Orange spiral med svarta band · vy 7",
+    "kiln7": "Tre vaser i olika storlekar · vy 7",
+    "tide7": "Kromade ringar på grönt golv · vy 7",
+    "arc7": "Rosa valv och ett blått klot · vy 7",
+    "coil8": "Orange spiral med svarta band · vy 8",
+    "kiln8": "Tre vaser i olika storlekar · vy 8",
+    "tide8": "Kromade ringar på grönt golv · vy 8",
+    "arc8": "Rosa valv och ett blått klot · vy 8"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "Beskriv produkten och ange önskat leveransdatum.",
+    "replyLabel": "Svarstid",
+    "reply": "Inom två arbetsdagar",
+    "locationLabel": "Utgår från",
+    "emailLabel": "E-post",
+    "phoneLabel": "Telefon",
+    "form": {
+      "name": "Namn",
+      "company": "Företag",
+      "email": "E-post",
+      "phone": "Telefon",
+      "service": "Typ av uppdrag",
+      "message": "Berätta lite om jobbet",
+      "submit": "Skicka",
+      "sending": "Skickar",
+      "errName": "Fyll i ditt namn",
+      "errEmail": "Fyll i en giltig e-postadress",
+      "errMessage": "Skriv några rader om jobbet",
+      "errService": "Välj ett alternativ",
+      "errSend": "Det gick inte att skicka. Mejla oss på",
+      "successTitle": "Tack för ditt meddelande",
+      "successBody": "Vi återkommer inom två arbetsdagar.",
+      "optional": "valfritt",
+      "demo": "Demo. Du kan fylla i formuläret och prova knappen utan att skicka mejl.",
+      "demoTitle": "Formuläret är testat",
+      "demoBody": "Inget mejl skickades."
+    },
+    "serviceOptions": ["Foto", "Film", "Kampanj", "Publicering", "Art direction", "Vet inte än"]
+  },
+  "close": {
+    "title": "Vad vill du visa?",
+    "body": "Skicka en skiss och några rader om var bilden ska användas.",
+    "cta": "Hör av dig",
+    "imageAlt": "Rosa valv och ett blått klot"
+  },
+  "pricing": {
+    "ask": "Fråga om upplägget",
+    "askSocial": "Fråga om sociala medier",
+    "example": "Prisexempel för ett tillfälle",
+    "exVat": "exkl. moms",
+    "compare": "Se vad som ingår",
+    "title": "Studiopriser",
+    "intro": "Exempelpriser per tillfälle i kronor, exklusive moms. Månadspriset gäller vid återkommande bokningar.",
+    "oneOff": "Engångsbokning",
+    "monthly": "Varje månad",
+    "photo": "Foto",
+    "combined": "Film + foto",
+    "half": "4 timmar",
+    "full": "8 timmar",
+    "photoHalf": "8 färdiga produktbilder",
+    "photoFull": "18 färdiga produktbilder",
+    "filmHalf": "En kort film och 5 bilder",
+    "filmFull": "Två filmer och 12 bilder",
+    "filmTerms": "Varje film levereras i stående och liggande format.",
+    "travel": "Rekvisita och resor offereras separat.",
+    "preview": "En korrekturrunda ingår.",
+    "social": "Sociala medier",
+    "socialPrice": "7 500 kr per månad",
+    "publishing": "Vi väljer bilder ur ert arkiv, skriver texter och publicerar ett inlägg per vecka. Nya bilder bokas separat.",
+    "films": "Exempel på filmer",
+    "altKiln": "Tre vaser i olika storlekar",
+    "altArc": "Rosa valv och ett blått klot",
+    "altCoil": "Orange spiral med svarta band",
+    "altTide": "Kromade ringar på grönt golv"
+  },
+  "about": {
+    "title": "Phase Studio",
+    "intro": "Vi bygger små scener för att fotografera ett föremål i taget.",
+    "body": "Vi börjar med ett ljusprov. När du har valt vinkel tar vi fram bilderna och låter kameran gå ett varv runt motivet."
+  }
+}

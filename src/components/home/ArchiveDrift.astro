@@ -1,0 +1,116 @@
+---
+import { Picture } from "astro:assets";
+import { archiveNames } from "~/data/cases";
+import { photo } from "~/data/work";
+import { type Lang, path, t } from "~/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+// The first twenty photographs are the current selection. Keep the whole archive on Work.
+const names = archiveNames(d.photos).slice(0, 20);
+const columns = [0, 1, 2, 3].map((c) => names.filter((_, i) => i % 4 === c));
+---
+<section class="below-fold panel overflow-hidden [contain-intrinsic-size:auto_1100px]">
+  <div class="page flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pt-section">
+    <h2 class="display text-h2">{d.home.archiveTitle}</h2>
+    <a href={`${path(lang, "work")}#arkiv`} class="link inline-flex min-h-11 items-center text-[15px]">
+      {d.home.archiveCta}
+    </a>
+  </div>
+  <div
+    data-drift
+    aria-hidden="true"
+    class="mt-12 flex h-[min(85svh,52rem)] gap-[15px] px-[15px] md:mt-16 md:gap-[1.6vw] md:px-[1.6vw]"
+  >
+    {columns.map((col, c) => (
+      <div class:list={["min-w-0 flex-1 overflow-hidden", c === 3 && "hidden md:block"]}>
+        <div data-drift-track class="flex flex-col gap-[15px] pt-[15px] will-change-transform md:gap-[1.6vw] md:pt-[1.6vw]">
+          {/* Twice over, so the track can wrap at half its height without a seam. */}
+          {[...col, ...col].map((name) => (
+            <Picture
+              src={photo(name)}
+              alt=""
+              widths={[240, 360, 480, 720]}
+              sizes="(min-width: 768px) 24vw, 31vw"
+              formats={["avif", "webp"]}
+              quality={50}
+              draggable="false"
+              class="block aspect-[4/5] w-full rounded-field object-cover"
+            />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const SPEED = [0.4, 0.55, 0.5, 0.7];
+  const START_FRAC = [0, 0.25, 0.6, 0.85];
+  const WHEEL_MULTIPLIER = 0.35;
+  const VEL_DECAY = 0.92;
+  const FRAME_MS = 1000 / 60;
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-drift]")) {
+    const cols = [...root.querySelectorAll<HTMLElement>("[data-drift-track]")].map((el, i) => ({
+      el,
+      speed: reduce ? 0 : (SPEED[i] ?? 0.5),
+      start: START_FRAC[i] ?? 0,
+      pos: 0,
+      half: 0,
+      staggered: false,
+    }));
+    let vel = 0;
+    let raf = 0;
+    let last = 0;
+
+    // Half the track is one copy of the photographs: the wrap point. The stagger is applied the
+    // first time a column has a height (a hidden column on phones never gets one).
+    const measure = () => {
+      for (const c of cols) {
+        c.half = c.el.scrollHeight / 2;
+        if (!c.staggered && c.half > 1) {
+          c.pos = c.half * c.start;
+          c.staggered = true;
+        }
+      }
+    };
+    const place = () => {
+      for (const c of cols) c.el.style.transform = `translateY(${-c.pos}px)`;
+    };
+
+    const frame = (now: number) => {
+      const step = last ? Math.min((now - last) / FRAME_MS, 4) : 1;
+      last = now;
+      vel *= VEL_DECAY ** step;
+      for (const c of cols) {
+        if (!c.half) measure();
+        const h = c.half || 1;
+        c.pos = (((c.pos + (c.speed + vel) * step) % h) + h) % h;
+      }
+      place();
+      raf = requestAnimationFrame(frame);
+    };
+
+    addEventListener("resize", measure);
+    addEventListener("load", measure);
+    if (!reduce) root.addEventListener("wheel", (e) => (vel += -e.deltaY * WHEEL_MULTIPLIER), { passive: true });
+
+    new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        measure();
+        place();
+        if (!reduce && !raf) raf = requestAnimationFrame(frame);
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+      }
+    }).observe(root);
+  }
+</script>

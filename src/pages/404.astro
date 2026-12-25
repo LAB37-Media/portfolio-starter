@@ -1,0 +1,18 @@
+---
+import Button from "~/components/ui/Button.astro";
+import { path, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+// The one page that has no copy of its own: it borrows the nav words and the home page title.
+const d = t("sv");
+---
+<Base lang="sv" route="home" title="404" description={d.meta.description} noindex>
+  <section class="panel">
+    <div class="page flex min-h-[60vh] flex-col justify-center py-section">
+      <p class="display text-[clamp(6rem,20vw,14rem)] leading-none">404</p>
+      <div class="mt-10">
+        <Button href={path("sv", "home")} arrow>Startsida</Button>
+      </div>
+    </div>
+  </section>
+</Base>

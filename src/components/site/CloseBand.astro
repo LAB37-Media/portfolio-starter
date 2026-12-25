@@ -1,0 +1,37 @@
+---
+import Button from "~/components/ui/Button.astro";
+import Photo from "~/components/ui/Photo.astro";
+import { CONTACT } from "~/data/site";
+import { photo } from "~/data/work";
+import { contactPath, type Lang, type ServicePage, t } from "~/i18n";
+
+interface Props {
+  lang: Lang;
+  compact?: boolean;
+  service?: ServicePage;
+}
+const { lang, compact = false, service } = Astro.props;
+const d = t(lang).close;
+---
+<section class="below-fold panel [contain-intrinsic-size:auto_900px] md:[contain-intrinsic-size:auto_620px]">
+  <div class="page grid gap-10 py-section md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-20">
+    <Photo
+      src={photo("arc5")}
+      alt={d.imageAlt}
+      sizes="(min-width: 768px) 34vw, calc(100vw - 2.75rem)"
+      widths={[480, 660, 768, 1080]}
+      class="aspect-square w-full max-w-md rounded-card"
+    />
+    <div>
+      <h2 class:list={["display max-w-[16ch]", compact ? "text-h2" : "text-hero"]}>{d.title}</h2>
+      {!compact && <p class="mt-6 max-w-[44ch] text-lede">{d.body}</p>}
+      <div class="mt-9 flex flex-col gap-1">
+        {CONTACT.phone && <a href={`tel:${CONTACT.phone}`} class="display inline-flex min-h-11 w-fit items-center text-h3 tabular-nums transition-colors duration-300 hover:text-signal-ink">
+          {CONTACT.phoneDisplay}
+        </a>}
+        <a href={`mailto:${CONTACT.email}`} class="link inline-flex min-h-11 w-fit items-center text-[17px]">{CONTACT.email}</a>
+      </div>
+      <Button href={contactPath(lang, service)} arrow class="mt-8">{service ? t(lang).uses[service].cta : d.cta}</Button>
+    </div>
+  </div>
+</section>

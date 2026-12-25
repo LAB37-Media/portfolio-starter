@@ -1,0 +1,52 @@
+<aside class="review-ui" lang="en" aria-label="Website review" id="review">
+  <div id="review-bar">
+    <div id="review-tip" role="status" hidden></div>
+    <div id="review-default">
+      <button type="button" class="review-primary" id="review-pick">
+        <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        Comment
+      </button>
+      <button type="button" id="review-list" aria-haspopup="dialog">Comments <span id="review-count"></span></button>
+    </div>
+    <div id="review-picking" hidden>
+      <button type="button" class="review-primary" id="review-page">Whole page</button>
+      <button type="button" id="review-cancel">Cancel</button>
+    </div>
+  </div>
+  <dialog id="review-compose" aria-labelledby="review-title">
+    <form id="review-form">
+      <h2 id="review-title">New comment</h2>
+      <blockquote>
+        <img id="review-preview" width="72" height="72" alt="" hidden />
+        <span id="review-quote"></span>
+      </blockquote>
+      <label for="review-note">What would you like to change?</label>
+      <textarea id="review-note" rows="4" required maxlength="2000" aria-describedby="review-notice" placeholder="Write your comment here…"></textarea>
+      <p id="review-notice">Anyone with the private link can read this comment.</p>
+      <p role="alert"></p>
+      <div class="review-row">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="review-primary">Save comment</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="review-inbox" aria-labelledby="review-inbox-title">
+    <div class="review-row">
+      <h2 id="review-inbox-title">Comments</h2>
+      <button type="button" data-close>Close</button>
+    </div>
+    <fieldset id="review-scope" aria-label="Show comments">
+      <button type="button" id="review-here" aria-pressed="true">This page <span></span></button>
+      <button type="button" id="review-all" aria-pressed="false">All pages <span></span></button>
+    </fieldset>
+    <p role="alert"></p>
+    <div id="review-items"></div>
+    <details id="review-done" hidden>
+      <summary>Resolved <span></span></summary>
+      <div></div>
+    </details>
+    <button type="button" id="review-logout">Sign out</button>
+  </dialog>
+</aside>

@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS feedback (
+  id TEXT PRIMARY KEY NOT NULL,
+  path TEXT NOT NULL,
+  target INTEGER NOT NULL,
+  quote TEXT NOT NULL,
+  note TEXT NOT NULL,
+  resolved INTEGER NOT NULL DEFAULT 0 CHECK (resolved IN (0, 1)),
+  created INTEGER NOT NULL
+);

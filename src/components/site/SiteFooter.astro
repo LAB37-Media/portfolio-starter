@@ -1,0 +1,56 @@
+---
+import { BRAND, CONTACT } from "~/data/site";
+import { type Lang, path, type RouteKey, t } from "~/i18n";
+import Wordmark from "./Wordmark.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+// Evaluated at build. The pages are static, so the year refreshes on the next deploy, which is
+// close enough for a copyright line and beats a literal nobody remembers to bump.
+const year = new Date().getFullYear();
+const pages: { key: RouteKey; label: string }[] = [
+  { key: "work", label: d.nav.work },
+  { key: "motion", label: d.nav.motion },
+  { key: "stills", label: d.nav.stills },
+  { key: "pricing", label: d.nav.pricing },
+  { key: "about", label: d.nav.about },
+];
+// Each row is a full 44px target, links and plain lines alike, so the columns keep one rhythm.
+const row =
+  "[&>li]:flex [&>li]:min-h-11 [&>li]:items-center [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center";
+---
+<footer class="below-fold panel mt-panel mb-panel [contain-intrinsic-size:auto_480px]">
+  <div class="page py-16 md:py-24">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
+      <Wordmark class="col-span-2 h-auto w-36 md:col-span-1 md:w-full md:max-w-44" />
+      <div class="col-span-2 md:col-span-1">
+        <h2 class="label mb-3">{d.footer.contact}</h2>
+        <ul class:list={["text-[15px] text-ink-muted", row]}>
+          <li><a href={`mailto:${CONTACT.email}`} class="link">{CONTACT.email}</a></li>
+          {CONTACT.phone && <li><a href={`tel:${CONTACT.phone}`} class="link">{CONTACT.phoneDisplay}</a></li>}
+        </ul>
+      </div>
+      <div>
+        <h2 class="label mb-3">{d.footer.location}</h2>
+        <ul class:list={["text-[15px] text-ink-muted", row]}>
+          <li>{CONTACT.city}</li>
+          <li>{d.footer.country}</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="label mb-3">{d.nav.menu}</h2>
+        <ul class:list={["text-[15px] text-ink-muted", row]}>
+          {pages.map((p) => (
+            <li><a href={path(lang, p.key)} class="transition-colors duration-300 hover:text-ink">{p.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-col gap-1 border-t border-hairline pt-5 text-[12px] text-ink-faint md:flex-row md:items-center md:justify-between">
+      <p>{year} {BRAND}. {d.footer.rights}</p>
+    </div>
+  </div>
+</footer>

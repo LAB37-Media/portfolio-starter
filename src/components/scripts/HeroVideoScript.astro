@@ -1,0 +1,46 @@
+---
+
+---
+<script>
+  const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-hero-toggle]");
+  const canAutoplay = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (
+    video && toggle &&
+    canAutoplay.matches &&
+    !saveData &&
+    video.canPlayType("video/mp4") !== ""
+  ) {
+    const reflectPlayback = () => {
+      toggle.toggleAttribute("data-paused", video.paused);
+      toggle.setAttribute("aria-label", (video.paused ? toggle.dataset.resume : toggle.dataset.pause) ?? "");
+    };
+    video.addEventListener("playing", () => {
+      video.setAttribute("data-ready", "");
+      toggle.setAttribute("data-ready", "");
+      reflectPlayback();
+    });
+    video.addEventListener("pause", reflectPlayback);
+    canAutoplay.addEventListener("change", () => {
+      if (!canAutoplay.matches) video.pause();
+    });
+    toggle.addEventListener("click", () => {
+      if (video.paused) video.play().catch(reflectPlayback);
+      else video.pause();
+    });
+    const start = () => {
+      if (!canAutoplay.matches) return;
+      const source = document.createElement("source");
+      source.src = video.dataset.src ?? "";
+      source.type = "video/mp4";
+      video.appendChild(source);
+      video.load();
+      video.play().catch(() => {});
+    };
+    const idle = () =>
+      "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200);
+    if (document.readyState === "complete") idle();
+    else addEventListener("load", idle, { once: true });
+  }
+</script>

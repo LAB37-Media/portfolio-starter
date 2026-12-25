@@ -1,0 +1,163 @@
+---
+import CloseBand from "~/components/site/CloseBand.astro";
+import Icon from "~/components/ui/Icon.astro";
+import Photo from "~/components/ui/Photo.astro";
+import FilmPlayer from "~/components/work/FilmPlayer.astro";
+import PhotoViewer from "~/components/work/PhotoViewer.astro";
+import { type Case, cases } from "~/data/cases";
+import { price, shoots } from "~/data/pricing";
+import { BRAND, OPERATOR } from "~/data/site";
+import { casePath, type Lang, path, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+  item: Case;
+}
+const { lang, item } = Astro.props;
+const d = t(lang);
+const copy: { title: string; place?: string; deliverables: string[]; summary: string; coverAlt: string } =
+  d.cases[item.slug];
+// Illustrate a new one-off booking, never an estimate of the featured client's invoice.
+const example = item.film ? shoots[2] : shoots[0];
+const rates = d.pricing;
+const captions = d.photos as Record<string, string>;
+const next = cases[(cases.indexOf(item) + 1) % cases.length];
+if (!Astro.site) throw new Error("set `site` in astro.config");
+const site = Astro.site;
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: `${item.client}: ${copy.title}`,
+    description: copy.summary,
+    inLanguage: lang,
+    creator: { "@type": "Person", name: OPERATOR },
+    publisher: { "@id": new URL("/#business", site).href },
+    about: { "@type": "Organization", name: item.client },
+    url: new URL(casePath(lang, item.slug), site).href,
+  },
+  ...(item.film
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: `${item.client}: ${copy.title}`,
+          description: copy.summary,
+          contentUrl: new URL(item.film.src, site).href,
+          duration: `PT${item.film.duration.replace(":", "M")}S`,
+          creator: { "@type": "Person", name: OPERATOR },
+          publisher: { "@type": "Organization", name: BRAND },
+        },
+      ]
+    : []),
+];
+---
+<Base
+  lang={lang}
+  route="work"
+  alternates={{ sv: casePath("sv", item.slug), en: casePath("en", item.slug) }}
+  imageLcp
+  title={`${item.client}: ${copy.title}`}
+  description={copy.summary}
+  jsonLd={jsonLd}
+>
+  <section class="panel">
+    <div class="page pt-12 pb-10 md:pt-16 md:pb-14">
+      <a href={path(lang, "work")} class="label inline-flex min-h-11 items-center gap-2 hover:text-ink">
+        <Icon name="arrow-right" class="size-4 rotate-180" />
+        {d.work.all}
+      </a>
+      <h1 class="display mt-6 max-w-[22ch] text-h1">{copy.title}</h1>
+      <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-hairline pt-6 md:grid-cols-[1fr_1fr_2fr]">
+        <div><dt class="label">{d.work.clientLabel}</dt><dd class="mt-1.5 text-[15px] text-ink">{item.client}</dd></div>
+        {copy.place && <div><dt class="label">{d.work.placeLabel}</dt><dd class="mt-1.5 text-[15px] text-ink">{copy.place}</dd></div>}
+        <div class="col-span-2 md:col-span-1">
+          <dt class="label">{d.work.deliveredLabel}</dt>
+          <dd class="mt-1.5 text-[15px] text-ink"><ul>{copy.deliverables.map((x) => <li>{x}</li>)}</ul></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {item.film ? (
+    <div class="mx-panel">
+      <FilmPlayer film={item.film} poster={item.cover} alt={copy.coverAlt} label={d.work.play} vt={item.vt} />
+    </div>
+  ) : (
+    <Photo
+      src={item.cover}
+      enlarge={d.work.expand}
+      alt={copy.coverAlt}
+      sizes="calc(100vw - 16px)"
+      widths={[480, 640, 768, 1080, 1440, 1920]}
+      quality={42}
+      priority
+      class:list={["mx-panel aspect-[16/9] rounded-panel", item.vt]}
+    />
+  )}
+
+  <!-- Deferred: its stills sit within lazy-loading range of the film and would otherwise load before it. -->
+  <section class="below-fold panel">
+    <div class="page grid gap-12 py-section md:gap-20 md:grid-cols-[1.1fr_0.9fr]">
+      <div class="max-w-[58ch]">
+        <p class="text-lede text-ink">{copy.summary}</p>
+      </div>
+      <div class="border-t border-hairline pt-5">
+          <p class="label">{rates.example}</p>
+          <p class="mt-2 text-ink">
+            {rates[example.type]} · {rates[example.time]} · <strong class="whitespace-nowrap">{price(lang, example.once)}</strong> {rates.exVat}
+          </p>
+          <a class="link mt-1 inline-flex min-h-11 items-center gap-2" href={`${path(lang, "pricing")}#${example.id}`}>
+            {rates.compare}<Icon name="arrow-right" class="size-4" />
+          </a>
+      </div>
+    </div>
+    {item.film ? (
+      <ul class="page grid grid-cols-2 gap-2 pb-section md:gap-panel">
+        {item.stills.map((s) => (
+          <li>
+            <Photo
+              src={s.src}
+              enlarge={d.work.expand}
+              alt={captions[s.name] ?? ""}
+              sizes="(min-width: 768px) 48vw, calc(50vw - 1.75rem)"
+              widths={[360, 480, 768, 1080]}
+              class="aspect-video rounded-field"
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="page grid grid-cols-2 gap-2 pb-section md:grid-cols-4 md:gap-panel">
+        {item.stills.map((s, i) => (
+          <li class:list={[i === 0 && "col-span-2 row-span-2"]}>
+            <Photo
+              src={s.src}
+              enlarge={d.work.expand}
+              alt={captions[s.name] ?? ""}
+              sizes={i === 0 ? "(min-width: 768px) 48vw, 100vw" : "(min-width: 768px) 24vw, 50vw"}
+              widths={[360, 480, 768, 1080]}
+              class:list={["rounded-field", i === 0 ? "aspect-square h-full md:aspect-auto" : "aspect-[4/5]"]}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  {next && next !== item && (
+    <a href={casePath(lang, next.slug)} class="panel group block">
+      <div class="page flex items-center justify-between gap-6 py-10 md:py-14">
+        <div>
+          <p class="label">{d.work.next}</p>
+          <p class="display mt-2 text-h3 decoration-signal decoration-2 underline-offset-[6px] group-hover:underline">{d.cases[next.slug].title}</p>
+        </div>
+        <Icon name="arrow-right" class="size-8 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+      </div>
+    </a>
+  )}
+
+  <CloseBand lang={lang} compact />
+  <PhotoViewer lang={lang} />
+</Base>

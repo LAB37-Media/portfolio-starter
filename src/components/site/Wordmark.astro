@@ -1,0 +1,10 @@
+---
+import Logo from "~/assets/mark.svg";
+import { BRAND } from "~/data/site";
+
+interface Props {
+  class: string;
+}
+const { class: className } = Astro.props;
+---
+<Logo role="img" aria-label={BRAND} class={className} />

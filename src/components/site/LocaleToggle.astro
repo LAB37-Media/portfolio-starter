@@ -1,0 +1,27 @@
+---
+import { LANG_NAME, type Lang, LOCALES, path, type RouteKey } from "~/i18n";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  label: string;
+
+  alternates?: Record<Lang, string>;
+  class?: string;
+}
+const { lang, route, label, alternates, class: className } = Astro.props;
+---
+<nav aria-label={label} class:list={["stencil flex items-center gap-0.5 rounded-ui bg-surface-2 p-0.5 text-[11px]", className]}>
+  {LOCALES.map((loc) => (
+    <a
+      href={alternates?.[loc] ?? path(loc, route)}
+      hreflang={loc}
+      lang={loc}
+      aria-label={LANG_NAME[loc]}
+      aria-current={loc === lang ? "true" : undefined}
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-ui text-ink-muted transition-colors duration-300 hover:text-ink aria-[current=true]:bg-ink aria-[current=true]:text-canvas"
+    >
+      {loc}
+    </a>
+  ))}
+</nav>

@@ -1,0 +1,10 @@
+---
+import { cases } from "~/data/cases";
+import View from "~/views/Case.astro";
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<View lang="en" item={item} />

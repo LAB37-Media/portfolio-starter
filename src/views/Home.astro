@@ -1,0 +1,79 @@
+---
+import ArchiveDrift from "~/components/home/ArchiveDrift.astro";
+import Clients from "~/components/home/Clients.astro";
+import Hero from "~/components/home/Hero.astro";
+import CaseTileScript from "~/components/scripts/CaseTileScript.astro";
+import CloseBand from "~/components/site/CloseBand.astro";
+import Icon from "~/components/ui/Icon.astro";
+import Photo from "~/components/ui/Photo.astro";
+import CaseTile from "~/components/work/CaseTile.astro";
+import { cases } from "~/data/cases";
+import { photo } from "~/data/work";
+import { type Lang, path, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const [lead, ...more] = cases;
+const useMedia = [
+  { key: "motion", img: "coil1" },
+  { key: "stills", img: "kiln3" },
+] as const;
+const uses = d.home.uses.flatMap((copy, i) => {
+  const media = useMedia[i];
+  return media ? [{ ...media, copy }] : [];
+});
+---
+<Base lang={lang} route="home" title={d.meta.title} fullTitle description={d.meta.description} overlayHeader>
+  <Hero lang={lang} />
+
+  <section class="panel">
+    <div class="page py-section">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h2 class="display text-h2">{d.home.workTitle}</h2>
+        <a href={path(lang, "work")} class="link inline-flex min-h-11 items-center text-[15px]">{d.home.workCta}</a>
+      </div>
+      <div class="mt-12 md:mt-16">
+        {lead && <CaseTile item={lead} lang={lang} feature sizes="(min-width: 1280px) 1200px, calc(100vw - 2.75rem)" />}
+      </div>
+      <ul class="mt-14 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-6">
+        {more.map((c) => (
+          <li>
+            <CaseTile item={c} lang={lang} sizes="(min-width: 768px) 32vw, calc(100vw - 2.75rem)" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ArchiveDrift lang={lang} />
+
+  <section class="below-fold panel [contain-intrinsic-size:auto_1100px] md:[contain-intrinsic-size:auto_760px]">
+    <div class="page grid gap-12 py-section lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <h2 class="display text-h2 lg:sticky lg:top-28 lg:self-start">{d.home.usesTitle}</h2>
+      <ul class="flex flex-col">
+        {uses.map((u) => (
+          <li class="border-b border-hairline first:border-t">
+            <a href={path(lang, u.key)} class="group grid grid-cols-[4.25rem_minmax(0,1fr)] gap-4 py-8 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
+              <Photo src={photo(u.img)} alt="" sizes="(min-width: 640px) 9rem, 5.5rem" widths={[240, 360]} zoom class="aspect-square rounded-field" />
+              <div>
+                <h3 class="display flex items-center gap-2 text-h4 sm:text-h3">
+                  {u.copy.title}
+                  <Icon name="arrow-up-right" class="hidden size-6 shrink-0 text-ink-faint sm:block transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                </h3>
+                <p class="mt-3 max-w-[52ch] text-[16px] leading-[1.6]">{u.copy.body}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel"><div class="page py-12"><Clients copy={d.home} /></div></section>
+  <CloseBand lang={lang} />
+  <CaseTileScript />
+</Base>

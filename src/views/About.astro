@@ -1,0 +1,24 @@
+---
+import CloseBand from "~/components/site/CloseBand.astro";
+import Photo from "~/components/ui/Photo.astro";
+import { photo } from "~/data/work";
+import { type Lang, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<Base lang={lang} route="about" title={d.nav.about} description={d.about.intro}>
+ <section class="panel">
+  <div class="page grid items-center gap-10 py-section md:grid-cols-2 md:gap-20">
+   <div><h1 class="display text-h1">{d.about.title}</h1>
+   <p class="mt-7 text-lede">{d.about.intro}</p>
+   <p class="mt-6">{d.about.body}</p></div>
+   <Photo priority src={photo("kiln5")} alt={d.photos.kiln5} sizes="(min-width:768px) 46vw, 90vw" class="rounded-card" />
+  </div>
+ </section>
+ <CloseBand lang={lang} compact />
+</Base>

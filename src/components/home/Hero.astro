@@ -1,0 +1,96 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import landscape from "~/assets/work/coil0.jpg";
+import portrait from "~/assets/work/coil5.jpg";
+import GrainScript from "~/components/scripts/GrainScript.astro";
+import HeroVideoScript from "~/components/scripts/HeroVideoScript.astro";
+import Button from "~/components/ui/Button.astro";
+import { type Lang, path, t } from "~/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).hero;
+
+async function srcset(src: ImageMetadata, widths: number[], format: "avif" | "webp") {
+  const images = await Promise.all(
+    widths
+      .filter((w) => w <= src.width)
+      .map((width) =>
+        getImage({
+          src,
+          width,
+          format,
+          quality: 45,
+          ...(src === portrait ? { height: Math.round((width * 16) / 9), fit: "cover" as const } : {}),
+        }),
+      ),
+  );
+  return images.map((i) => `${i.src} ${i.attributes.width}w`).join(", ");
+}
+const portraitWidths = [420, 608];
+const landscapeWidths = [768, 1080, 1440, 1920];
+const sources = {
+  portraitAvif: await srcset(portrait, portraitWidths, "avif"),
+  landscapeAvif: await srcset(landscape, landscapeWidths, "avif"),
+};
+const fallback = await getImage({ src: landscape, width: 1440, format: "webp", quality: 45 });
+---
+<section class="panel relative isolate flex h-[calc(100svh-2*var(--gap-panel))] min-h-[36rem] flex-col justify-end bg-surface-2">
+  <picture>
+    <source media="(orientation: portrait)" type="image/avif" srcset={sources.portraitAvif} sizes="100vw" />
+    <source type="image/avif" srcset={sources.landscapeAvif} sizes="100vw" />
+    <img
+      src={fallback.src}
+      width={fallback.attributes.width}
+      height={fallback.attributes.height}
+      alt=""
+      loading="eager"
+      decoding="async"
+      class="absolute inset-0 -z-20 size-full object-cover"
+    />
+  </picture>
+  <video
+    data-hero-video
+    data-src="/video/reel.mp4"
+    class="absolute inset-0 -z-20 hidden size-full object-cover opacity-0 transition-opacity duration-(--dur-slow) ease-out data-[ready]:opacity-100 md:block"
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+  ></video>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.7)_30%,rgb(0_0_0/0.3)_60%,rgb(0_0_0/0.2)_100%)]"
+  ></div>
+  <div aria-hidden="true" class="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-canvas/75 to-transparent"></div>
+  <div aria-hidden="true" class="grain absolute inset-0 -z-10"></div>
+  <div class="page pb-10 md:pb-16">
+    <h1 class="display rise max-w-[15ch] text-hero">{d.headline}</h1>
+    <div class="rise-late mt-7 flex flex-col gap-7 md:mt-9 md:flex-row md:items-end md:justify-between md:gap-12">
+      <p class="max-w-[46ch] text-lede text-ink/85">{d.sub}</p>
+      <div class="flex shrink-0 items-center gap-3">
+        <button
+          type="button"
+          data-hero-toggle
+          data-pause={d.pause}
+          data-resume={d.resume}
+          aria-label={d.pause}
+          class="press group invisible hidden size-11 place-items-center rounded-full border border-ink/60 bg-canvas/60 text-ink hover:bg-surface-2 data-[ready]:visible md:grid"
+        >
+          <svg viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">
+            <path class="group-data-[paused]:hidden" d="M4 3h4v14H4zm8 0h4v14h-4z" />
+            <path class="hidden group-data-[paused]:block" d="M5 2l12 8-12 8z" />
+          </svg>
+        </button>
+        <Button href={path(lang, "work")} arrow>{d.cta}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+<HeroVideoScript />
+<GrainScript />

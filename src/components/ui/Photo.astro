@@ -1,0 +1,59 @@
+---
+import { getImage, Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+
+  class?: string;
+
+  zoom?: boolean;
+
+  priority?: boolean;
+  quality?: number;
+
+  enlarge?: string;
+}
+const {
+  src,
+  alt,
+  sizes,
+  widths = [480, 660, 768, 1080, 1440],
+  class: className,
+  zoom = false,
+  priority = false,
+  quality = 50,
+  enlarge,
+} = Astro.props;
+const usable = widths.filter((w) => w <= src.width);
+const full =
+  enlarge && (await getImage({ src, width: Math.min(src.width, 1920), format: "webp", quality: 82 }));
+const Frame = full ? "a" : "div";
+---
+<Frame
+  href={full ? full.src : undefined}
+  aria-label={enlarge ? `${enlarge}, ${alt}` : undefined}
+  data-enlarge={full ? "" : undefined}
+  class:list={["framed overflow-hidden bg-surface-2", full && "block cursor-zoom-in", className]}
+>
+  <div class:list={["size-full", !priority && "settle"]}>
+    <Picture
+      src={src}
+      alt={alt}
+      formats={["avif"]}
+      fallbackFormat="webp"
+      quality={quality}
+      widths={usable.length ? usable : [src.width]}
+      sizes={sizes}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
+      class:list={[
+        "size-full object-cover",
+        zoom && "transition-transform duration-700 ease-(--ease-out) group-hover:scale-[1.04]",
+      ]}
+    />
+  </div>
+</Frame>

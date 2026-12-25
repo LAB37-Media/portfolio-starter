@@ -1,0 +1,31 @@
+---
+
+---
+<script>
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (
+    matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    !saveData
+  ) {
+    for (const tile of document.querySelectorAll<HTMLElement>("[data-tile]")) {
+      const video = tile.querySelector<HTMLVideoElement>("[data-tile-video]");
+      if (!video) continue;
+      const play = () => {
+        if (!video.src) video.src = video.dataset.src ?? "";
+        video.play().then(
+          () => video.setAttribute("data-playing", ""),
+          () => {},
+        );
+      };
+      const stop = () => {
+        video.removeAttribute("data-playing");
+        video.pause();
+      };
+      tile.addEventListener("pointerenter", play);
+      tile.addEventListener("pointerleave", stop);
+      tile.addEventListener("focusin", play);
+      tile.addEventListener("focusout", stop);
+    }
+  }
+</script>

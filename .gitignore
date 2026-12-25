@@ -11,7 +11,5 @@ playwright-report/
 *.tsbuildinfo
 
 worker-configuration.d.ts
-.dev.vars*
-.env*
 !.env.example
 coverage/

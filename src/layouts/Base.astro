@@ -1,0 +1,81 @@
+---
+import { Font } from "astro:assets";
+import SiteFooter from "~/components/site/SiteFooter.astro";
+import SiteHeader from "~/components/site/SiteHeader.astro";
+import { business } from "~/data/schema";
+import { BRAND } from "~/data/site";
+import { DEFAULT_LANG, type Lang, LOCALE_TAG, LOCALES, path, type RouteKey } from "~/i18n";
+import "~/styles/global.css";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+
+  title: string;
+
+  fullTitle?: boolean;
+  description: string;
+
+  jsonLd?: Record<string, unknown>[];
+
+  overlayHeader?: boolean;
+
+  imageLcp?: boolean;
+
+  alternates?: Record<Lang, string>;
+  noindex?: boolean;
+}
+const {
+  lang,
+  route,
+  title,
+  fullTitle = false,
+  description,
+  jsonLd = [],
+  overlayHeader = false,
+  alternates,
+  imageLcp = false,
+  noindex,
+} = Astro.props;
+if (!Astro.site) throw new Error("set `site` in astro.config");
+const site = Astro.site;
+const pathIn = (l: Lang) => alternates?.[l] ?? path(l, route);
+const href = (l: Lang) => new URL(pathIn(l), site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle ? title : `${title} | ${BRAND}`}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={href(lang)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={href(lang)} />
+    <meta property="og:image" content={new URL("/cover.jpg",site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify([business(site,lang),...jsonLd]).replaceAll("<","\\u003c")} />
+    <meta property="og:locale" content={LOCALE_TAG[lang].replace("-", "_")} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={href(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={href(DEFAULT_LANG)} />
+    <Font cssVariable="--font-tomorrow" preload />
+    <Font cssVariable="--font-instrument" preload={!imageLcp} />
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body class="min-h-dvh overflow-x-clip bg-canvas text-body">
+    <!-- The page is a stack of rounded panels on the black canvas, one gutter apart. -->
+    <SiteHeader lang={lang} route={route} {...(alternates ? { alternates } : {})} />
+    <!-- The header is fixed. On the home page it floats on the film; elsewhere the page starts below it. -->
+    <main id="main" class:list={["flex flex-col gap-panel", overlayHeader ? "pt-panel" : "pt-[calc(4rem+2*var(--gap-panel))]"]}>
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+
+  </body>
+</html>

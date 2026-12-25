@@ -1,0 +1,50 @@
+---
+import ContactForm from "~/components/contact/ContactForm.astro";
+import PageHero from "~/components/site/PageHero.astro";
+import Photo from "~/components/ui/Photo.astro";
+import { BRAND, CONTACT } from "~/data/site";
+import { photo } from "~/data/work";
+import { type Lang, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { contact: d } = t(lang);
+const rows: { label: string; value: string }[] = [
+  { label: d.replyLabel, value: d.reply },
+  { label: d.locationLabel, value: `${CONTACT.city}, ${t(lang).footer.country}` },
+];
+---
+<Base lang={lang} route="contact" title={d.title} description={d.intro}>
+  <PageHero title={d.title} intro={d.intro} />
+  <section class="panel">
+    <div class="page grid gap-12 py-section lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <ContactForm lang={lang} />
+      <!-- A title block: dotted leaders, labels, the facts a drawing carries in its corner, which is
+           the vernacular this buyer reads every working day. On a pill-ink card here. -->
+      <aside class="row-start-1 self-start rounded-card lg:row-start-auto bg-surface-2">
+        <h2 class="label border-b border-hairline px-5 sm:px-7 py-5">{BRAND}</h2>
+        <dl class="flex flex-col gap-1 px-5 sm:px-7 pt-2 pb-7">
+          {rows.map((r) => (
+            <div class="flex min-h-11 flex-wrap items-baseline gap-x-3 pt-3">
+              <dt class="label shrink-0">{r.label}</dt>
+              <span aria-hidden="true" class="min-w-6 flex-1 -translate-y-[3px] border-b border-dotted border-field-edge"></span>
+              <dd class="flex shrink-0 items-center gap-2 text-right text-[15px] text-ink">
+                {r.value}
+              </dd>
+            </div>
+          ))}
+          <div class="flex min-h-11 flex-wrap items-baseline gap-x-3 pt-3">
+            <dt class="label shrink-0">{d.emailLabel}</dt>
+            <span aria-hidden="true" class="min-w-6 flex-1 -translate-y-[3px] border-b border-dotted border-field-edge"></span>
+            <dd class="shrink-0 text-[15px]"><a href={`mailto:${CONTACT.email}`} class="link">{CONTACT.email}</a></dd>
+          </div>
+          {CONTACT.phone && <div class="flex justify-between gap-3"><dt class="label">{d.phoneLabel}</dt><dd><a class="link" href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></dd></div>}
+        </dl>
+        <Photo src={photo("kiln5")} alt={t(lang).photos.kiln5} sizes="(min-width: 1280px) 470px, 40vw" class="hidden aspect-[3/2] rounded-card lg:block" />
+      </aside>
+    </div>
+  </section>
+</Base>

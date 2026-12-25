@@ -1,0 +1,359 @@
+@import "tailwindcss";
+@import "./base.css";
+
+:root {
+  color-scheme: dark;
+
+  --canvas: #000000;
+  --surface: #161616;
+  --surface-2: #222222;
+
+  /* Text. */
+  --ink: #ffffff; /* scaffold white, 18.1:1 on charcoal */
+  --ink-muted: #a7a8ae; /* blueprint grey at reduced strength: 7.63:1 on charcoal, 6.71:1 on pill ink */
+  --ink-faint: #8b8c92; /* labels, 4.75:1 on pill ink (the worst case) */
+
+  /* Lines. Decorative only, never the sole boundary of a control. */
+  --hairline: #2b2b2b;
+  --frame: rgb(255 255 255 / 0.07); /* the ring that gives a dark photo an edge on a dark panel */
+  --field-edge: #707177; /* a real component boundary, 3.27:1 on pill ink */
+
+  --signal: #e45e25;
+  --signal-ink: #e45e25; /* orange as a mark on dark: 5.11:1 on charcoal */
+  --on-signal: #000000;
+
+  --danger-ink: #fbbc04;
+
+  --edge: transparent;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.15);
+  --shadow-raised: 14px 14px 50px -20px rgb(0 0 0 / 0.1);
+
+  --display-family: var(--font-tomorrow);
+  --display-weight: 800;
+  --sans-family: var(--font-instrument);
+  --mono-family: var(--font-instrument);
+  --t-hero: clamp(1.75rem, 8.9vw, 6.5rem);
+  --t-hero-lh: 1.12;
+  --t-hero-ls: -0.01em;
+  --t-h1: clamp(2rem, 1rem + 3.2vw, 4.5rem);
+  --t-h1-lh: 1.12;
+  --t-h1-ls: -0.01em;
+  --t-h2: clamp(1.75rem, 1.1rem + 2.3vw, 3.5rem);
+  --t-h2-lh: 1.1;
+  --t-h2-ls: -0.01em;
+  --t-h3: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --t-h3-lh: 1.16;
+  --t-h3-ls: -0.015em;
+  --t-lede: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+
+  --r-ui: 30px;
+  --r-panel: clamp(1.75rem, 1rem + 3vw, 3.125rem);
+  --r-field: 20px;
+  --r-card: clamp(1.25rem, 0.9rem + 1.5vw, 1.875rem);
+  --r-chip: 16px;
+
+  /* The black gutter around and between panels: 15px on a desktop, 8px on a phone. */
+  --gap-panel: clamp(0.5rem, 0.25rem + 1.1vw, 0.9375rem);
+}
+
+@theme {
+  --container-page: 80rem;
+
+  --spacing-section: clamp(4.5rem, 2.25rem + 7.5vw, 9.375rem);
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+}
+
+@theme inline {
+  --color-frame: var(--frame);
+  --radius-card: var(--r-card);
+  --radius-chip: var(--r-chip);
+  --spacing-panel: var(--gap-panel);
+
+  /* Two steps below h3 for card titles and ledger terms; the contract stops at h3. */
+  --text-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.375rem);
+  --text-h4--line-height: 1.35;
+  --text-h4--font-weight: var(--display-weight);
+  --text-h5: 1.125rem;
+  --text-h5--line-height: 1.4;
+  --text-h5--font-weight: 600;
+}
+
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 400 700;
+  font-style: normal;
+  size-adjust: 102.7365%;
+  ascent-override: 94.4163%;
+  descent-override: 24.3341%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  body {
+    color: var(--ink-muted);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  dt {
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline-offset: 3px;
+  }
+}
+
+@utility display {
+  font-family: var(--display-family);
+  font-weight: var(--display-weight);
+  font-style: italic;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  &:is(h1, h2) {
+    text-transform: uppercase;
+  }
+}
+
+@utility stencil {
+  font-family: var(--sans-family);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The micro-label: bold tracked capitals at caption size, paired with a large headline beneath. */
+@utility label {
+  font-family: var(--sans-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* The same label as a pill chip on pill ink: the eyebrow above a section headline. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.875rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--sans-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@utility panel {
+  margin-inline: var(--gap-panel);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  overflow: clip;
+}
+
+@utility link {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness var(--dur-fast) var(--ease-standard);
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@utility framed {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px var(--frame);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-group(*) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.45em);
+  }
+  to {
+    transform: none;
+  }
+}
+@utility rise {
+  animation: rise 900ms var(--ease-out) both;
+}
+@utility rise-late {
+  animation: rise 900ms var(--ease-out) 140ms both;
+}
+
+@keyframes header-solid {
+  to {
+    background: rgb(22 22 22 / 0.86);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+@utility header-bar {
+  border-radius: 999px;
+  background: rgb(22 22 22 / 0.86);
+  @supports (animation-timeline: scroll()) {
+    background: transparent;
+    animation: header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 160px;
+  }
+}
+
+@utility press {
+  transition-property: transform, background-color, color, box-shadow;
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  12.5% {
+    transform: translate(-6%, -9%);
+  }
+  25% {
+    transform: translate(-14%, 4%);
+  }
+  37.5% {
+    transform: translate(7%, -18%);
+  }
+  50% {
+    transform: translate(-9%, 16%);
+  }
+  62.5% {
+    transform: translate(-16%, -4%);
+  }
+  75% {
+    transform: translate(12%, 6%);
+  }
+  87.5% {
+    transform: translate(3%, 13%);
+  }
+}
+@utility grain {
+  overflow: hidden;
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background-size: 128px;
+    mix-blend-mode: overlay;
+    opacity: 0.32;
+  }
+  [data-grain] &::before {
+    background-image: url("/grain.png");
+    animation: grain 1s steps(1) infinite;
+  }
+}
+
+.goo-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: url(#nav-goo);
+}
+.goo-blob {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--w, 5rem);
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: var(--o, 0);
+  transform: translateX(var(--x, 0px));
+}
+.goo-drop {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.8rem;
+  margin-left: -0.8rem;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(var(--dx, 0px)) scale(var(--ds, 0));
+}
+[data-goo-ready] .goo-blob {
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
+}
+[data-goo-ready] .goo-drop {
+  transition: transform 0.62s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+[data-goo-ready] .goo-link {
+  background: transparent;
+}
+
+[data-goo-ready] .goo-list {
+  mix-blend-mode: difference;
+}
+
+.case-coil {
+  view-transition-name: project-coil;
+}
+.case-arc {
+  view-transition-name: project-arc;
+}
+.case-tide {
+  view-transition-name: project-tide;
+}
+.case-kiln {
+  view-transition-name: project-kiln;
+}

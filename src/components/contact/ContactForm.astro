@@ -1,0 +1,243 @@
+---
+import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
+import Button from "~/components/ui/Button.astro";
+import Icon from "~/components/ui/Icon.astro";
+import { packageOptions } from "~/data/pricing";
+import { CONTACT } from "~/data/site";
+import { type Lang, serviceOptions, t } from "~/i18n";
+import Field from "./Field.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).contact.form;
+const demo = !PUBLIC_TURNSTILE_SITE_KEY;
+const packages = packageOptions(t(lang).pricing);
+const options = [...packages, ...serviceOptions(lang)];
+const control =
+  "w-full min-h-13 rounded-field border border-field-edge bg-surface-2 px-5 py-3.5 text-[16px] text-ink transition-colors duration-300 placeholder:text-ink-faint focus-visible:border-ink aria-invalid:border-danger-ink";
+---
+<div data-contact lang={lang} id="enquiry">
+  <form
+    data-contact-form
+    data-sitekey={PUBLIC_TURNSTILE_SITE_KEY}
+    data-sending={d.sending}
+    method="post"
+    novalidate
+    class="flex flex-col gap-7"
+  >
+    {demo && <p class="text-ink-muted" data-demo>{d.demo}</p>}
+    <noscript><p>{lang === "en" ? "Enable JavaScript to use this form." : "Aktivera JavaScript för att använda formuläret."}</p></noscript>
+    <fieldset class="border-0 p-0">
+      <legend class="label mb-3">{d.service}</legend>
+      <div class="flex flex-wrap gap-2">
+        {options.map((o, i) => (
+          <label class="cursor-pointer" hidden={i < packages.length}>
+            <input type="radio" name="tjanst" value={o.value} data-service={o.slug} required={i === packages.length} class="peer sr-only" />
+            <span class="stencil flex min-h-11 items-center rounded-ui bg-surface-2 px-5 text-[12px] text-ink-muted shadow-[inset_0_0_0_1px_var(--field-edge)] transition-colors duration-300 hover:text-ink peer-checked:bg-signal peer-checked:text-on-signal peer-checked:shadow-none peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-signal-ink peer-focus-visible:outline-solid">
+              {o.label}
+            </span>
+          </label>
+        ))}
+      </div>
+      <span id="err-tjanst" data-error-for="tjanst" class="mt-2 hidden text-[13px] text-danger-ink">{d.errService}</span>
+    </fieldset>
+
+    <div class="grid gap-7 md:grid-cols-2">
+      <Field name="namn" label={d.name} error={d.errName}>
+        <input name="namn" required minlength="2" maxlength="120" autocomplete="name" class={control} />
+      </Field>
+      <Field name="foretag" label={d.company} hint={d.optional}>
+        <input name="foretag" maxlength="160" autocomplete="organization" class={control} />
+      </Field>
+      <Field name="epost" label={d.email} error={d.errEmail}>
+        <input
+          name="epost"
+          type="email"
+          required
+          maxlength="254"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          class={control}
+        />
+      </Field>
+      <Field name="telefon" label={d.phone} hint={d.optional}>
+        <input name="telefon" type="tel" maxlength="40" inputmode="tel" autocomplete="tel" class={control} />
+      </Field>
+    </div>
+
+    <Field name="meddelande" label={d.message} error={d.errMessage}>
+      <textarea name="meddelande" required minlength="10" maxlength="5000" rows="6" class:list={[control, "resize-y"]}></textarea>
+    </Field>
+
+    <!-- Honeypot: humans never see or fill it. A filled one gets a fake success and nothing is sent. -->
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label>Lämna tomt <input name="_hp" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <input type="hidden" name="sprak" value={lang} />
+    <div data-turnstile></div>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <Button type="submit" arrow data-submit disabled>{d.submit}</Button>
+      <p data-form-error role="alert" class="hidden max-w-[44ch] text-[14px] text-danger-ink">
+        {d.errSend} <a class="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+      </p>
+    </div>
+  </form>
+
+  <div
+    data-sent
+    hidden
+    tabindex="-1"
+    role="status"
+    class="flex min-h-[26rem] flex-col justify-center rounded-card bg-surface-2 p-8 md:p-12"
+  >
+    <span class="grid size-14 place-items-center rounded-full text-ink shadow-[inset_0_0_0_1px_var(--field-edge)]" aria-hidden="true">
+      <Icon name="check" class="size-6" />
+    </span>
+    <p class="display mt-6 text-h4">{demo ? d.demoTitle : d.successTitle}</p>
+    <p class="mt-4 max-w-[38ch] text-[15px] leading-[1.6]">{demo ? d.demoBody : d.successBody}</p>
+  </div>
+</div>
+
+<script>
+  import { actions } from "astro:actions";
+
+  type Turnstile = {
+    render: (el: Element, opts: Record<string, unknown>) => string;
+    reset: (id?: string) => void;
+  };
+  const w = window as unknown as { turnstile?: Turnstile };
+
+  const root = document.querySelector<HTMLElement>("[data-contact]");
+  if (root) {
+    root.querySelector("[data-submit]")?.removeAttribute("disabled");
+    const topic = new URLSearchParams(location.search).get("service");
+    const choices = [...root.querySelectorAll<HTMLInputElement>('input[name="tjanst"]')];
+    const initial = choices.find((option) => option.dataset.service === topic);
+    // A package link adds one specific choice alongside the usual services.
+    if (initial) {
+      initial.closest("label")?.removeAttribute("hidden");
+      if (!choices.some((option) => option.checked)) initial.checked = true;
+    }
+    // Keep only the public service slug when switching languages, never the visitor's details.
+    const syncLanguageLinks = () => {
+      const selected = choices.find((option) => option.checked)?.dataset.service;
+      for (const link of document.querySelectorAll<HTMLAnchorElement>("a[hreflang]")) {
+        const url = new URL(link.href);
+        if (selected) url.searchParams.set("service", selected);
+        else url.searchParams.delete("service");
+        url.hash = selected ? "enquiry" : "";
+        link.href = url.href;
+      }
+    };
+    for (const option of choices) option.addEventListener("change", syncLanguageLinks);
+    syncLanguageLinks();
+  }
+  const form = root?.querySelector<HTMLFormElement>("[data-contact-form]");
+  if (root && form) {
+    const sent = root.querySelector<HTMLElement>("[data-sent]");
+    const failure = form.querySelector<HTMLElement>("[data-form-error]");
+    const submit = form.querySelector<HTMLButtonElement>("[data-submit]");
+    const label = submit?.firstChild;
+    const idle = label?.textContent ?? "";
+    let widget: string | undefined;
+
+    // Turnstile on first interaction with the form only.
+    const loadTurnstile = () => {
+      form.removeEventListener("focusin", loadTurnstile);
+      form.removeEventListener("pointerdown", loadTurnstile);
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = () => {
+        const box = form.querySelector("[data-turnstile]");
+        if (box && w.turnstile)
+          widget = w.turnstile.render(box, {
+            sitekey: form.dataset.sitekey,
+            appearance: "interaction-only",
+            language: root.lang || "auto",
+          });
+      };
+      document.head.appendChild(s);
+    };
+    if (form.dataset.sitekey) {
+      form.addEventListener("focusin", loadTurnstile);
+      form.addEventListener("pointerdown", loadTurnstile);
+    }
+
+    // The same rules the server holds the form to (src/actions).
+    const field = (name: string) => form.elements.namedItem(name);
+    const value = (name: string) => {
+      const el = field(name);
+      return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el.value.trim() : "";
+    };
+    const rules: Record<string, () => boolean> = {
+      tjanst: () => form.querySelector('input[name="tjanst"]:checked') !== null,
+      namn: () => value("namn").length >= 2,
+      epost: () => {
+        const el = field("epost");
+        return el instanceof HTMLInputElement && el.value.trim() !== "" && !el.validity.typeMismatch;
+      },
+      meddelande: () => value("meddelande").length >= 10,
+    };
+
+    const show = (name: string, bad: boolean) => {
+      form.querySelector(`[data-error-for="${name}"]`)?.classList.toggle("hidden", !bad);
+      const target = name === "tjanst" ? form.querySelector("fieldset") : field(name);
+      if (target instanceof HTMLElement) {
+        if (bad) {
+          target.setAttribute("aria-invalid", "true");
+          target.setAttribute("aria-describedby", `err-${name}`);
+        } else {
+          target.removeAttribute("aria-invalid");
+        }
+      }
+    };
+
+    // Once a field has been flagged, it clears as soon as it is fixed.
+    form.addEventListener("input", (e) => {
+      const name = (e.target as HTMLInputElement).name;
+      const rule = rules[name];
+      if (rule && form.querySelector(`[data-error-for="${name}"]:not(.hidden)`)) show(name, !rule());
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      failure?.classList.add("hidden");
+      const bad = Object.entries(rules).filter(([name, ok]) => {
+        const fails = !ok();
+        show(name, fails);
+        return fails;
+      });
+      const first = bad[0]?.[0];
+      if (first) {
+        const el = first === "tjanst" ? form.querySelector<HTMLElement>('label:not([hidden]) input[name="tjanst"]') : field(first);
+        if (el instanceof HTMLElement) el.focus();
+        return;
+      }
+      if (!submit || !label) return;
+      submit.disabled = true;
+      label.textContent = form.dataset.sending ?? idle;
+      const { error } = form.dataset.sitekey ? await actions.contact(new FormData(form)) : { error: null };
+      if (!error) {
+        form.hidden = true;
+        if (sent) {
+          sent.hidden = false;
+          sent.focus();
+        }
+        return;
+      }
+      // Every server-side failure gets the same honest line: something went wrong, here is the
+      // address. The codes stay in the console for whoever debugs it.
+      console.warn("contact:", error.message);
+      failure?.classList.remove("hidden");
+      submit.disabled = false;
+      label.textContent = idle;
+      w.turnstile?.reset(widget);
+    });
+  }
+</script>

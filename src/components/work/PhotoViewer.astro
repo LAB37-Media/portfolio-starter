@@ -1,0 +1,119 @@
+---
+import Icon from "~/components/ui/Icon.astro";
+import { type Lang, t } from "~/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).work;
+const control =
+  "press grid size-11 shrink-0 place-items-center rounded-full bg-surface-2 text-ink hover:bg-ink hover:text-canvas";
+---
+<dialog
+  data-gallery
+  aria-label={d.archiveTitle}
+  class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-canvas text-ink backdrop:bg-canvas"
+>
+  <div class="grid h-full grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-4 md:gap-5 md:px-8 md:py-6">
+    <div class="flex items-center justify-between">
+      <span data-count class="stencil pl-1 text-[13px] text-ink-muted tabular-nums"></span>
+      <button type="button" class={control} data-close aria-label={d.closeGallery}>
+        <Icon name="close" class="size-6" />
+      </button>
+    </div>
+    <div data-frame class="min-h-0 touch-pan-y touch-pinch-zoom"></div>
+    <div class="flex items-center justify-between gap-4">
+      <button type="button" class={control} data-prev aria-label={d.previousPhoto}>
+        <Icon name="arrow-right" class="size-6 rotate-180" />
+      </button>
+      <p data-caption aria-live="polite" aria-atomic="true" class="text-center text-sm text-ink-muted md:text-base"></p>
+      <button type="button" class={control} data-next aria-label={d.nextPhoto}>
+        <Icon name="arrow-right" class="size-6" />
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  :global(html:has(dialog[data-gallery][open])) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector<HTMLDialogElement>("[data-gallery]");
+  const photos = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[data-enlarge]"));
+  if (gallery?.showModal && photos.length) {
+    const frame = gallery.querySelector<HTMLElement>("[data-frame]")!;
+    const counter = gallery.querySelector<HTMLElement>("[data-count]")!;
+    const caption = gallery.querySelector<HTMLElement>("[data-caption]")!;
+    const number = (n: number) => String(n).padStart(2, "0");
+    let index = 0;
+    let trigger: HTMLElement | undefined;
+
+    function display(i: number) {
+      index = (i + photos.length) % photos.length;
+      const link = photos[index];
+      const thumb = link?.querySelector("img");
+      if (!link || !thumb) return;
+      // Show the cached thumbnail until the uncropped image is ready. A slow response for
+      // the previous photo must never replace the one the visitor has moved on to.
+      const preview = new Image();
+      preview.className = "size-full object-contain";
+      preview.alt = ""; // The visible caption below already describes this image.
+      preview.src = thumb.currentSrc || thumb.src;
+      frame.replaceChildren(preview);
+      const image = new Image();
+      image.className = preview.className;
+      image.alt = "";
+      image.onload = () => preview.replaceWith(image);
+      image.src = link.href;
+      caption.textContent = thumb.alt;
+      counter.textContent = `${number(index + 1)} / ${number(photos.length)}`;
+    }
+
+    const open = (source: HTMLElement, i: number) => {
+      trigger = source;
+      display(i);
+      gallery.showModal();
+    };
+    photos.forEach((link, i) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(link, i);
+      });
+    });
+    const first = document.querySelector<HTMLButtonElement>("[data-open-gallery]");
+    if (first) {
+      first.hidden = false;
+      first.addEventListener("click", () => open(first, 0));
+    }
+    gallery.querySelector("[data-close]")?.addEventListener("click", () => gallery.close());
+    gallery.addEventListener("close", () => {
+      frame.replaceChildren();
+      trigger?.focus({ preventScroll: true });
+    });
+    gallery.querySelector("[data-prev]")?.addEventListener("click", () => display(index - 1));
+    gallery.querySelector("[data-next]")?.addEventListener("click", () => display(index + 1));
+    gallery.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      display(index + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    let start: Touch | undefined;
+    frame.addEventListener("touchstart", (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : undefined;
+    });
+    frame.addEventListener("touchend", (e) => {
+      const end = e.changedTouches[0];
+      if (!start || !end) return;
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+        display(index + (dx < 0 ? 1 : -1));
+      }
+      start = undefined;
+    });
+  }
+</script>

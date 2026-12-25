@@ -1,0 +1,9 @@
+---
+
+---
+<script>
+  const on = () => document.documentElement.setAttribute("data-grain", "");
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(on, { timeout: 2000 }) : setTimeout(on, 200));
+  if (document.readyState === "complete") idle();
+  else addEventListener("load", idle, { once: true });
+</script>

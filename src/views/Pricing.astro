@@ -1,0 +1,89 @@
+---
+import CloseBand from "~/components/site/CloseBand.astro";
+import Button from "~/components/ui/Button.astro";
+import Photo from "~/components/ui/Photo.astro";
+import FilmPlayer from "~/components/work/FilmPlayer.astro";
+import { cases } from "~/data/cases";
+import { type PackageId, price, shoots } from "~/data/pricing";
+import { photo } from "~/data/work";
+import { type Lang, path, t } from "~/i18n";
+import Base from "~/layouts/Base.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).pricing;
+const enquire = (id: PackageId) => `${path(lang, "contact")}?service=${id}#enquiry`;
+const films = cases.flatMap(({ film, cover, slug }) =>
+  film ? [{ film, poster: cover, title: t(lang).cases[slug].title, alt: t(lang).cases[slug].coverAlt }] : [],
+);
+const sizes = "(min-width: 1280px) 600px, (min-width: 768px) 46vw, calc(100vw - 3.75rem)";
+---
+<Base lang={lang} route="pricing" title={d.title} description={d.intro} imageLcp>
+  <section class="panel">
+    <div class="page py-12 md:py-20">
+      <h1 class="display text-h1">{d.title}</h1>
+      <p class="mt-5 max-w-[65ch] text-lede">{d.intro}</p>
+      <div class="mt-9 grid gap-5 md:grid-cols-2">
+        {shoots.map((shoot, index) => (
+          <article id={shoot.id} class="target:ring-2 target:ring-ink-muted flex flex-col overflow-hidden rounded-card bg-surface-2">
+            <Photo src={photo(shoot.image)} alt={d[shoot.alt]} sizes={sizes} quality={38}
+              priority={index === 0} class="aspect-[2/1] w-full" />
+            <div class="flex flex-1 flex-col p-5 lg:p-7">
+              <h2 class="display text-h3">{d[shoot.type]} <span class="whitespace-nowrap">{d[shoot.time]}</span></h2>
+              <p class="mt-3 mb-5 flex-1 text-ink-muted">{d[shoot.result]}</p>
+              <dl class="grid gap-2 border-t border-frame pt-4 min-[420px]:grid-cols-2">
+                {[[d.oneOff, price(lang, shoot.once)], [d.monthly, price(lang, shoot.monthly)]].map(([label, amount]) => (
+                  <div class="flex items-center justify-between min-[420px]:block">
+                    <dt class="text-[14px] text-ink-muted">{label}</dt>
+                    <dd class="whitespace-nowrap text-lg font-semibold tracking-tight text-ink tabular-nums min-[420px]:mt-1 min-[420px]:text-xl lg:text-2xl">{amount}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button href={enquire(shoot.id)} arrow size="sm" class="mt-6 w-full! max-w-64 justify-between!">
+                <span>{d.ask}<span class="sr-only"> {d[shoot.type]} {d[shoot.time]}</span></span>
+              </Button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 grid gap-5 text-ink-muted md:grid-cols-2 md:gap-10">
+        <p>{d.filmTerms}</p>
+        <div><p>{d.preview}</p><p class="mt-3">{d.travel}</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="page grid gap-5 py-12 md:grid-cols-2 md:gap-10 md:py-16">
+      <div>
+        <h2 class="display text-h3">{d.social}</h2>
+        <p class="mt-3 text-lede font-semibold">{d.socialPrice}</p>
+        <Button href={enquire("social-media")} arrow size="sm" class="mt-6 w-full! max-w-64 justify-between!">{d.askSocial}</Button>
+      </div>
+      <p class="max-w-[56ch] text-ink-muted">{d.publishing}</p>
+    </div>
+  </section>
+  <section class="below-fold panel">
+    <div class="page py-section">
+      <h2 class="display text-h2">{d.films}</h2>
+      <div class="mt-8 grid gap-10 md:grid-cols-2 md:gap-6">
+        {films.map(({ film, poster, title, alt }) => (
+          <figure>
+            <FilmPlayer
+              film={film}
+              poster={poster}
+              alt={alt}
+              title={title}
+              label={t(lang).work.play}
+              sizes={sizes}
+              priority={false}
+            />
+            <figcaption class="mt-4 font-semibold text-ink">{title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CloseBand lang={lang} />
+</Base>

@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  href?: string;
+  type?: "button" | "submit";
+  variant?: "primary" | "secondary" | "dark";
+  size?: "sm" | "md";
+  arrow?: boolean;
+  disabled?: boolean;
+  "aria-current"?: "page" | undefined;
+  class?: string;
+  [key: `data-${string}`]: string | undefined;
+}
+const {
+  href,
+  type = "button",
+  variant = "primary",
+  size = "md",
+  arrow = false,
+  class: className,
+  ...rest
+} = Astro.props;
+const classes = [
+  "stencil press group inline-flex w-fit min-h-11 items-center justify-center gap-2.5 rounded-ui duration-300 ease-in-out",
+  "disabled:cursor-not-allowed disabled:opacity-60",
+  variant === "primary" && "bg-signal text-on-signal hover:bg-surface-2 hover:text-ink",
+  variant === "secondary" && "bg-surface-2 text-ink hover:bg-ink hover:text-canvas",
+  variant === "dark" && "bg-canvas text-ink hover:bg-surface-2",
+  size === "md" ? "px-7 py-4 text-[14px]" : "px-5 py-2.5 text-[12px]",
+  className,
+];
+const Tag = href ? "a" : "button";
+---
+<Tag href={href} type={href ? undefined : type} class:list={classes} {...rest}>
+  <slot />
+  {arrow && <Icon name="arrow-up-right" class="size-[1.15em] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
+</Tag>

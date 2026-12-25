@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Phase Studio | Form in motion",
+    "description": "We make product photographs and short films in our Malmö studio."
+  },
+  "nav": {
+    "work": "Work",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "language": "Language",
+    "motion": "Motion",
+    "stills": "Stills"
+  },
+  "footer": {
+    "contact": "Contact",
+    "location": "Studio",
+    "country": "Sweden",
+    "rights": "Demo portfolio with fictional commissions."
+  },
+  "hero": {
+    "headline": "Form in motion",
+    "sub": "We make product photographs and short films in our Malmö studio.",
+    "cta": "Explore the work",
+    "pause": "Pause the film",
+    "resume": "Play the film"
+  },
+  "home": {
+    "workTitle": "Selected work",
+    "workCta": "All work",
+    "archiveTitle": "From the archive",
+    "archiveCta": "Open archive",
+    "usesTitle": "In the studio",
+    "uses": [
+      {
+        "title": "Motion",
+        "body": "A full turn in five seconds. We plan the first and last frames together so the loop can run all day in a shop window."
+      },
+      {
+        "title": "Stills",
+        "body": "A full set for a shop or a single frame for a cover. Send the product dimensions and where the images will run."
+      }
+    ],
+    "clientsTitle": "Studio series",
+    "pause": "Pause list",
+    "resume": "Resume list"
+  },
+  "uses": {
+    "motion": {
+      "title": "Motion",
+      "intro": "A full turn in five seconds. We plan the first and last frames together so the loop can run all day in a shop window.",
+      "cta": "Discuss a film"
+    },
+    "stills": {
+      "title": "Stills",
+      "intro": "A full set for a shop or a single frame for a cover. Send the product dimensions and where the images will run.",
+      "cta": "Plan a shoot"
+    }
+  },
+  "work": {
+    "title": "Work",
+    "intro": "Two films and two still series. Scroll down for lighting tests and alternate angles.",
+    "archiveTitle": "Archive",
+    "film": "Film",
+    "photos": "Photos",
+    "play": "Play the film",
+    "clientLabel": "Client",
+    "placeLabel": "Location",
+    "deliveredLabel": "Delivered",
+    "next": "Next project",
+    "all": "All work",
+    "groups": {
+      "motion": "Motion",
+      "stills": "Stills"
+    },
+    "expand": "Enlarge photo",
+    "gallery": "Open gallery",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "closeGallery": "Close gallery"
+  },
+  "cases": {
+    "coil": {
+      "title": "Coil",
+      "deliverables": ["5-second loop"],
+      "summary": "We followed the orange coil with the camera. Three black bands mark each turn.",
+      "coverAlt": "Orange coil with black bands"
+    },
+    "tide": {
+      "title": "Tide",
+      "deliverables": ["5-second loop"],
+      "summary": "Each ring tilts a little further than the last. Watch the light slide across the central sphere.",
+      "coverAlt": "Chrome hoops on a green floor"
+    },
+    "kiln": {
+      "title": "Kiln",
+      "deliverables": ["5 stills"],
+      "summary": "A tall blue vase, a shorter white one and a tiny orange one. We moved the camera until the colours touched.",
+      "coverAlt": "Three vessels of different heights"
+    },
+    "arc": {
+      "title": "Arcade",
+      "deliverables": ["5 stills"],
+      "summary": "We tried several camera heights along the same passage. A blue sphere gives the pink arches their scale.",
+      "coverAlt": "Pink arches and a blue sphere"
+    }
+  },
+  "photos": {
+    "coil1": "Orange coil with black bands · view 1",
+    "kiln1": "Three vessels of different heights · view 1",
+    "tide1": "Chrome hoops on a green floor · view 1",
+    "arc1": "Pink arches and a blue sphere · view 1",
+    "coil2": "Orange coil with black bands · view 2",
+    "kiln2": "Three vessels of different heights · view 2",
+    "tide2": "Chrome hoops on a green floor · view 2",
+    "arc2": "Pink arches and a blue sphere · view 2",
+    "coil3": "Orange coil with black bands · view 3",
+    "kiln3": "Three vessels of different heights · view 3",
+    "tide3": "Chrome hoops on a green floor · view 3",
+    "arc3": "Pink arches and a blue sphere · view 3",
+    "coil4": "Orange coil with black bands · view 4",
+    "kiln4": "Three vessels of different heights · view 4",
+    "tide4": "Chrome hoops on a green floor · view 4",
+    "arc4": "Pink arches and a blue sphere · view 4",
+    "coil5": "Orange coil with black bands · view 5",
+    "kiln5": "Three vessels of different heights · view 5",
+    "tide5": "Chrome hoops on a green floor · view 5",
+    "arc5": "Pink arches and a blue sphere · view 5",
+    "coil6": "Orange coil with black bands · view 6",
+    "kiln6": "Three vessels of different heights · view 6",
+    "tide6": "Chrome hoops on a green floor · view 6",
+    "arc6": "Pink arches and a blue sphere · view 6",
+    "coil7": "Orange coil with black bands · view 7",
+    "kiln7": "Three vessels of different heights · view 7",
+    "tide7": "Chrome hoops on a green floor · view 7",
+    "arc7": "Pink arches and a blue sphere · view 7",
+    "coil8": "Orange coil with black bands · view 8",
+    "kiln8": "Three vessels of different heights · view 8",
+    "tide8": "Chrome hoops on a green floor · view 8",
+    "arc8": "Pink arches and a blue sphere · view 8"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Tell us about the product and when you need the files.",
+    "replyLabel": "Reply time",
+    "reply": "Within two working days",
+    "locationLabel": "Based in",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "form": {
+      "name": "Name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "service": "What do you need?",
+      "message": "Tell me about the job",
+      "submit": "Send",
+      "sending": "Sending",
+      "errName": "Please enter your name",
+      "errEmail": "Please enter a valid email address",
+      "errMessage": "Tell me a little about the job",
+      "errService": "Please pick one",
+      "errSend": "Couldn’t send. Email us at",
+      "successTitle": "Thanks for writing",
+      "successBody": "We’ll reply within two working days.",
+      "optional": "optional",
+      "demo": "Demo mode. Try the form without sending email.",
+      "demoTitle": "Form checked",
+      "demoBody": "No email was sent."
+    },
+    "serviceOptions": ["Photography", "Film", "Campaign", "Publishing", "Art direction", "Not sure yet"]
+  },
+  "close": {
+    "title": "What are you making?",
+    "body": "Send a sketch and a few lines about where the image will appear.",
+    "cta": "Get in touch",
+    "imageAlt": "Pink arches and a blue sphere"
+  },
+  "pricing": {
+    "ask": "Ask about this shoot",
+    "askSocial": "Ask about social media",
+    "example": "Example for a one-off shoot",
+    "exVat": "excluding VAT",
+    "compare": "See what’s included",
+    "title": "Studio rates",
+    "intro": "Sample rates per shoot in Swedish kronor, excluding VAT. Monthly rates apply to recurring bookings.",
+    "oneOff": "One-off",
+    "monthly": "Monthly booking",
+    "photo": "Photography",
+    "combined": "Film + photography",
+    "half": "4 hours",
+    "full": "8 hours",
+    "photoHalf": "8 finished product images",
+    "photoFull": "18 finished product images",
+    "filmHalf": "One short loop and 5 stills",
+    "filmFull": "Two loops and 12 stills",
+    "filmTerms": "Each film comes in portrait and landscape formats.",
+    "travel": "Props and travel are quoted separately.",
+    "preview": "One round of revisions is included.",
+    "social": "Social media",
+    "socialPrice": "SEK 7,500 per month",
+    "publishing": "We select images from your archive, write captions and publish one post a week. New shoots are booked separately.",
+    "films": "Film examples",
+    "altKiln": "Three vessels of different heights",
+    "altArc": "Pink arches and a blue sphere",
+    "altCoil": "Orange coil with black bands",
+    "altTide": "Chrome hoops on a green floor"
+  },
+  "about": {
+    "title": "Phase Studio",
+    "intro": "We build small sets to photograph one object at a time.",
+    "body": "We start with a lighting test. Once you pick an angle, we shoot the stills and take the camera on a lap around the set."
+  }
+}

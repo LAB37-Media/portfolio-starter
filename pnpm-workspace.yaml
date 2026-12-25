@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+overrides:
+  "fflate@<0.7.5": 0.7.5
+  "css-what@>=3 <8.1.0": 8.1.0
+  "domutils@3.2.2": 4.1.0

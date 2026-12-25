@@ -1,0 +1,168 @@
+---
+import Button from "~/components/ui/Button.astro";
+import Icon from "~/components/ui/Icon.astro";
+import { contactPath, type Lang, path, type RouteKey, t } from "~/i18n";
+import LocaleToggle from "./LocaleToggle.astro";
+import Wordmark from "./Wordmark.astro";
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  alternates?: Record<Lang, string>;
+}
+const { lang, route, alternates } = Astro.props;
+const d = t(lang).nav;
+const contact = contactPath(lang, route);
+const links: { key: RouteKey; label: string }[] = [
+  { key: "work", label: d.work },
+  { key: "motion", label: d.motion },
+  { key: "stills", label: d.stills },
+  { key: "pricing", label: d.pricing },
+  { key: "about", label: d.about },
+];
+---
+<a
+  href="#main"
+  class="sr-only z-50 rounded-ui bg-signal px-5 py-3 text-small font-semibold text-on-signal focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+>
+  {d.skip}
+</a>
+<header class="fixed inset-x-panel top-panel z-30">
+  <div class="header-bar mx-auto flex h-16 max-w-page items-center justify-between gap-6 pr-2 pl-5 md:pl-7">
+    <a href={path(lang, "home")} class="-mx-2 flex min-h-11 items-center px-2">
+      <Wordmark class="h-12 w-auto md:h-[52px]" />
+    </a>
+    <div class="ml-auto hidden items-center gap-6 lg:flex">
+      <nav aria-label={d.menu} data-goo class="relative">
+        <span aria-hidden="true" data-goo-layer class="goo-layer">
+          <span data-goo-blob class="goo-blob"></span>
+          <span data-goo-drop class="goo-drop"></span>
+        </span>
+        <ul class="goo-list relative z-[1] flex items-center gap-1">
+          {links.map((l) => (
+            <li class="flex">
+              <a
+                href={path(lang, l.key)}
+                aria-current={l.key === route ? "page" : undefined}
+                class="goo-link stencil press inline-flex min-h-11 min-w-11 items-center justify-center rounded-ui px-3 text-[12px] xl:px-4 text-ink duration-300 hover:bg-surface-2 aria-[current=page]:bg-surface-2"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <svg aria-hidden="true" focusable="false" width="0" height="0" class="absolute size-0">
+        <defs>
+          <filter id="nav-goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+          </filter>
+        </defs>
+      </svg>
+      <LocaleToggle lang={lang} route={route} label={d.language} {...(alternates ? { alternates } : {})} />
+    </div>
+    <div class="flex shrink-0 items-center gap-2">
+      <Button href={contact} size="sm" arrow aria-current={route === "contact" ? "page" : undefined}>
+        {d.cta}
+      </Button>
+      <button
+        type="button"
+        popovertarget="site-menu"
+        class="press grid size-11 place-items-center rounded-full bg-surface-2 text-ink lg:hidden"
+        aria-label={d.menu}
+      >
+        <Icon name="menu" class="size-5" />
+      </button>
+    </div>
+  </div>
+</header>
+<div
+  id="site-menu"
+  popover
+  aria-label={d.menu}
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-panel text-ink opacity-0 transition-[opacity,display,overlay] transition-discrete duration-(--dur-base) ease-out open:opacity-100 starting:open:opacity-0 lg:hidden"
+>
+  <div class="flex min-h-full flex-col rounded-panel bg-surface">
+    <div class="flex h-16 items-center justify-between pr-2 pl-5 md:pl-7">
+      <a href={path(lang, "home")}><Wordmark class="h-12 w-auto md:h-[52px]" /></a>
+      <button
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="hide"
+        class="press grid size-11 place-items-center rounded-full bg-surface-2"
+        aria-label={d.close}
+      >
+        <Icon name="close" class="size-5" />
+      </button>
+    </div>
+    <nav aria-label={d.menu} class="mt-6 flex flex-col gap-2 px-3">
+      {links.map((l) => (
+        <a
+          href={path(lang, l.key)}
+          aria-current={l.key === route ? "page" : undefined}
+          class="display press flex min-h-16 items-center justify-between rounded-card bg-surface-2 px-6 text-h4 aria-[current=page]:text-signal-ink"
+        >
+          {l.label}
+          <Icon name="arrow-up-right" class="size-5 text-ink-faint" />
+        </a>
+      ))}
+    </nav>
+    <div class="mt-auto flex items-center justify-between gap-3 px-4 pt-6 pb-8">
+      <LocaleToggle lang={lang} route={route} label={d.language} {...(alternates ? { alternates } : {})} />
+      <Button href={contact} size="sm" arrow>{d.cta}</Button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SETTLE_MS = 260;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-goo]")) {
+    const layer = nav.querySelector<HTMLElement>("[data-goo-layer]");
+    const blob = nav.querySelector<HTMLElement>("[data-goo-blob]");
+    const drop = nav.querySelector<HTMLElement>("[data-goo-drop]");
+    if (!layer || !blob || !drop) continue;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+    // Home position: the current page. On pages outside the nav (home, contact) the pill hides.
+    const home = links.find((a) => a.getAttribute("aria-current") === "page");
+    let timer = 0;
+
+    const moveTo = (link: HTMLAnchorElement | undefined, animate: boolean) => {
+      clearTimeout(timer);
+      if (!link) {
+        blob.style.setProperty("--o", "0");
+        drop.style.setProperty("--ds", "0");
+        return;
+      }
+      const box = layer.getBoundingClientRect();
+      const rect = link.getBoundingClientRect();
+      const x = rect.left - box.left;
+      blob.style.setProperty("--x", `${x}px`);
+      blob.style.setProperty("--w", `${rect.width}px`);
+      blob.style.setProperty("--o", "1");
+      drop.style.setProperty("--dx", `${x + rect.width / 2}px`);
+      if (animate && !reduce) {
+        drop.style.setProperty("--ds", "1");
+        timer = window.setTimeout(() => drop.style.setProperty("--ds", "0"), SETTLE_MS);
+      } else {
+        drop.style.setProperty("--ds", "0");
+      }
+    };
+
+    requestAnimationFrame(() => {
+      moveTo(home, false);
+      requestAnimationFrame(() => nav.setAttribute("data-goo-ready", ""));
+    });
+    addEventListener("resize", () => moveTo(home, false));
+    for (const a of links) {
+      a.addEventListener("mouseenter", () => moveTo(a, true));
+      a.addEventListener("focus", () => moveTo(a, true));
+    }
+    nav.addEventListener("mouseleave", () => moveTo(home, true));
+    nav.addEventListener("focusout", (e) => {
+      if (!nav.contains(e.relatedTarget as Node | null)) moveTo(home, true);
+    });
+  }
+</script>

@@ -1,0 +1,46 @@
+---
+import Photo from "~/components/ui/Photo.astro";
+import type { Case } from "~/data/cases";
+import { casePath, type Lang, t } from "~/i18n";
+
+interface Props {
+  item: Case;
+  lang: Lang;
+
+  feature?: boolean;
+  sizes: string;
+
+  priority?: boolean;
+}
+const { item, lang, feature = false, sizes, priority = false } = Astro.props;
+const d = t(lang);
+const copy = d.cases[item.slug];
+---
+<a href={casePath(lang, item.slug)} class="group block" data-tile>
+  <div class:list={["relative overflow-hidden rounded-card", item.vt, feature ? "aspect-[16/9]" : "aspect-[3/2]"]}>
+    <Photo src={item.cover} alt={copy.coverAlt} sizes={sizes} zoom priority={priority} quality={38} class="size-full rounded-card" />
+    {item.film && (
+      <video
+        data-tile-video
+        data-src={item.film.loop}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+        class="pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500 data-[playing]:opacity-100"
+      ></video>
+    )}
+  </div>
+  <div class="mt-5 grid grid-cols-[1fr_auto] items-start gap-x-3 px-1">
+    <p class="label">{item.client}</p>
+    <h3 class:list={["display col-span-2 row-start-2 mt-2 decoration-signal decoration-2 underline-offset-[6px] group-hover:underline", feature ? "text-h3" : "text-h4"]}>
+      {copy.title}
+    </h3>
+    <p class="label col-start-2 row-start-1 flex items-center gap-1.5 tabular-nums">
+      {item.film && <svg viewBox="0 0 12 12" class="size-3" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor" /></svg>}
+      {item.film ? `${d.work.film} ${item.film.duration}` : `${item.stills.length + 1} ${d.work.photos.toLowerCase()}`}
+    </p>
+  </div>
+</a>

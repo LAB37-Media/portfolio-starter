@@ -1,0 +1,215 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #e9e7e2;
+  color: white;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(115deg, #c8c6c1 0%, #ebeae5 24%, #f5f4f0 55%, #deddd9 100%);
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(
+    123deg,
+    #2e2e2a35 0% 12%,
+    transparent 12% 18%,
+    #28221c26 18% 21%,
+    transparent 21% 68%,
+    #24211c22 68% 71%,
+    transparent 71% 75%,
+    #1d171038 75%
+  );
+  filter: blur(32px);
+  pointer-events: none;
+}
+.stage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("grain.png");
+  mix-blend-mode: soft-light;
+  opacity: 0.085;
+  z-index: -1;
+}
+.device {
+  position: absolute;
+  transform-origin: top left;
+  width: 424px;
+  height: 892px;
+  border-radius: 73px;
+  padding: 5px;
+  background: linear-gradient(
+    130deg,
+    #a5a199 0%,
+    #333 5%,
+    #fdfbf4 8%,
+    #676660 10%,
+    #a2a19d 34%,
+    #595853 56%,
+    #cfcdca 81%,
+    #40403e 90%,
+    #e0e0df 94%,
+    #656362 98%
+  );
+  box-shadow:
+    0 0 0 1px #232324,
+    inset 0 0 0 2px #ffffff57,
+    inset 0 0 3px 2px #000b,
+    2px 6px 6px #0006,
+    8px 18px 22px -10px #14130f99,
+    20px 46px 42px -16px #2b231a70,
+    32px 72px 92px -24px #17130b50;
+}
+.device:before,
+.device:after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 270px;
+  border-radius: 3px 0 0 3px;
+  height: 68px;
+  width: 4px;
+  background: linear-gradient(#333 1%, #cbc7bc 5%, #777 15%, #343333 95%, #777);
+  box-shadow:
+    0 -85px #656460,
+    0 85px #656460;
+}
+.device:after {
+  left: 100%;
+  top: 278px;
+  height: 106px;
+  box-shadow: none;
+  border-radius: 0 3px 3px 0;
+}
+.glass {
+  height: 100%;
+  padding: 12px;
+  border-radius: 68px;
+  background: #070707;
+  box-shadow:
+    0 0 0 1px #141414,
+    inset 0 0 0 2px #272726,
+    inset 0 0 0 3px #101010;
+  position: relative;
+}
+.glass:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  box-shadow:
+    inset 1px 1.5px 1.4px #ffffff80,
+    inset -1px -1px 2px #ffffff55;
+  pointer-events: none;
+  border-radius: 67px;
+}
+.viewport {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 55px;
+  position: relative;
+  background: black;
+}
+.status {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    600 16px Arial,
+    sans-serif;
+  letter-spacing: -0.4px;
+  padding: 7px 31px 0 43px;
+}
+.status:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 116px;
+  height: 32px;
+  background: radial-gradient(circle at 85% 50%, #1a2030 0 2px, #070809 4px 7px, #101012 8px, #060606 9px);
+  border: 1px solid #141414;
+  border-radius: 33px;
+}
+.device img {
+  width: 390px;
+  display: block;
+}
+.viewport:after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: 128px;
+  border-radius: 9px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: #eee;
+}
+.display {
+  position: absolute;
+  top: 73px;
+  left: 64px;
+  width: 1126px;
+  border-radius: 27px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px #252524,
+    0 0 0 2px #c5c2bb,
+    0 0 0 3px #575551,
+    0 4px 5px #1117,
+    3px 19px 24px -8px #1e1c174d,
+    16px 48px 45px -18px #3a302566,
+    30px 60px 75px -20px #211b124a;
+  overflow: hidden;
+  padding: 5px;
+}
+.display img {
+  display: block;
+  width: 100%;
+}
+.bar {
+  background: #171717;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 22px 22px 3px 3px;
+  color: #ddd;
+  font:
+    500 11px Arial,
+    sans-serif;
+  letter-spacing: 0.25px;
+}
+.bar i {
+  position: absolute;
+  left: 19px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #777;
+  box-shadow:
+    12px 0 #777,
+    24px 0 #777;
+}
+.dark {
+  background: linear-gradient(128deg, #222323, #555554 40%, #373736 61%, #191919);
+}
+.dark:before {
+  filter: blur(50px);
+  opacity: 0.85;
+}
+.dark:after {
+  opacity: 0.15;
+}

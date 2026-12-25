@@ -13,3 +13,4 @@ playwright-report/
 worker-configuration.d.ts
 !.env.example
 coverage/
+/art/renders/

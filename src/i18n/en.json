@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Phase Studio | Form in motion",
-    "description": "We make product photographs and short films in our Malmö studio."
+    "description": "Product photography and short films, made in Malmö."
   },
   "nav": {
     "work": "Work",
@@ -24,7 +24,7 @@
   },
   "hero": {
     "headline": "Form in motion",
-    "sub": "We make product photographs and short films in our Malmö studio.",
+    "sub": "Product photography and short films, made in Malmö.",
     "cta": "Explore the work",
     "pause": "Pause the film",
     "resume": "Play the film"
@@ -157,12 +157,12 @@
       "email": "Email",
       "phone": "Phone",
       "service": "What do you need?",
-      "message": "Tell me about the job",
+      "message": "Tell us about the job",
       "submit": "Send",
       "sending": "Sending",
       "errName": "Please enter your name",
       "errEmail": "Please enter a valid email address",
-      "errMessage": "Tell me a little about the job",
+      "errMessage": "Tell us a little about the job",
       "errService": "Please pick one",
       "errSend": "Couldn’t send. Email us at",
       "successTitle": "Thanks for writing",

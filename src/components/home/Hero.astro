@@ -48,6 +48,7 @@ const fallback = await getImage({ src: landscape, width: 1440, format: "webp", q
       height={fallback.attributes.height}
       alt=""
       loading="eager"
+      fetchpriority="high"
       decoding="async"
       class="absolute inset-0 -z-20 size-full object-cover"
     />

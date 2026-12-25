@@ -35,7 +35,7 @@ export const GET: APIRoute = async ({ cookies, params, url }) => {
       },
     });
   }
-  // Serve the same built page as visitors see, including its responsive images and CSP hashes.
+  // Serve the same built page as visitors see, including its responsive images.
   const source = await env.ASSETS.fetch(new URL(path, url));
   if (!source.ok) return new Response(null, { status: 502, headers });
   const page = new HTMLRewriter()

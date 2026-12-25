@@ -9,7 +9,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const d = t(lang);
-// The first twenty photographs are the current selection. Keep the whole archive on Work.
+// The first twenty photographs are eligible for the homepage. Keep the whole archive on Work.
 const names = archiveNames(d.photos).slice(0, 20);
 const columns = [0, 1, 2, 3].map((c) => names.filter((_, i) => i % 4 === c));
 ---

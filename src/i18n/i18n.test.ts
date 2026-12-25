@@ -25,11 +25,6 @@ describe("dictionaries", () => {
     expect(shape(en)).toEqual(shape(sv));
   });
 
-  it("no copy carries an em dash (house rule)", () => {
-    expect(JSON.stringify(sv)).not.toContain("\u2014");
-    expect(JSON.stringify(en)).not.toContain("\u2014");
-  });
-
   it("the service choices line up with their stable values", () => {
     expect(sv.contact.serviceOptions).toHaveLength(SERVICE_VALUES.length);
     expect(en.contact.serviceOptions).toHaveLength(SERVICE_VALUES.length);

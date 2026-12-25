@@ -5,11 +5,13 @@ import { shipped } from "../src/data/routes.ts";
 
 const dir = ".lighthouseci";
 mkdirSync(dir, { recursive: true });
+const quick = process.argv.includes("--quick");
+const pages = quick ? ["/", "/en/work", "/en/pricing", "/en/contact"] : shipped.map(({ path }) => path);
 const config = {
   ci: {
     collect: {
-      url: shipped.map(({ path }) => `http://localhost:4394${path}`),
-      numberOfRuns: 3,
+      url: pages.map((path) => `http://localhost:4394${path}`),
+      numberOfRuns: quick ? 1 : 3,
       startServerCommand:
         "exec ./node_modules/.bin/wrangler dev --config dist/server/wrangler.json --port 4394",
       startServerReadyPattern: "Ready",

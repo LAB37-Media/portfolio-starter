@@ -222,22 +222,22 @@ const control =
       if (!submit || !label) return;
       submit.disabled = true;
       label.textContent = form.dataset.sending ?? idle;
-      const { error } = form.dataset.sitekey ? await actions.contact(new FormData(form)) : { error: null };
-      if (!error) {
+      try {
+        if (form.dataset.sitekey) {
+          const { error } = await actions.contact(new FormData(form));
+          if (error) throw error;
+        }
         form.hidden = true;
         if (sent) {
           sent.hidden = false;
           sent.focus();
         }
-        return;
+      } catch {
+        failure?.classList.remove("hidden");
+        submit.disabled = false;
+        label.textContent = idle;
+        if (widget !== undefined) w.turnstile?.reset(widget);
       }
-      // Every server-side failure gets the same honest line: something went wrong, here is the
-      // address. The codes stay in the console for whoever debugs it.
-      console.warn("contact:", error.message);
-      failure?.classList.remove("hidden");
-      submit.disabled = false;
-      label.textContent = idle;
-      w.turnstile?.reset(widget);
     });
   }
 </script>

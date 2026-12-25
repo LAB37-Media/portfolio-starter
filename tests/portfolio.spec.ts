@@ -35,7 +35,7 @@ test("gallery navigation works on a phone without autoplay", async ({ page }) =>
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
-  await expect(page.locator("[data-hero-video]")).not.toHaveAttribute("src", /.+/);
+  await expect(page.locator("[data-hero-video] source, [data-hero-video][src]")).toHaveCount(0);
   await page.goto("/en/work#arkiv");
   await page.locator("[data-open-gallery]").click();
   const gallery = page.locator("dialog[open]");

@@ -9,8 +9,8 @@
   --surface-2: #222222;
 
   /* Text. */
-  --ink: #ffffff; /* scaffold white, 18.1:1 on charcoal */
-  --ink-muted: #a7a8ae; /* blueprint grey at reduced strength: 7.63:1 on charcoal, 6.71:1 on pill ink */
+  --ink: #ffffff; /* 18.1:1 on charcoal */
+  --ink-muted: #a7a8ae; /* 7.63:1 on charcoal, 6.71:1 on pill ink */
   --ink-faint: #8b8c92; /* labels, 4.75:1 on pill ink (the worst case) */
 
   /* Lines. Decorative only, never the sole boundary of a control. */
@@ -70,7 +70,7 @@
   --radius-chip: var(--r-chip);
   --spacing-panel: var(--gap-panel);
 
-  /* Two steps below h3 for card titles and ledger terms; the contract stops at h3. */
+  /* Smaller headings for cards and price lists. */
   --text-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.375rem);
   --text-h4--line-height: 1.35;
   --text-h4--font-weight: var(--display-weight);
@@ -290,11 +290,13 @@
     inset: -50%;
     background-size: 128px;
     mix-blend-mode: overlay;
-    opacity: 0.32;
+    opacity: 0.055;
   }
   [data-grain] &::before {
     background-image: url("/grain.png");
-    animation: grain 1s steps(1) infinite;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: grain 1s steps(1) infinite;
+    }
   }
 }
 

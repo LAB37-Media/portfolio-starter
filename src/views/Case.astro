@@ -6,7 +6,7 @@ import FilmPlayer from "~/components/work/FilmPlayer.astro";
 import PhotoViewer from "~/components/work/PhotoViewer.astro";
 import { type Case, cases } from "~/data/cases";
 import { price, shoots } from "~/data/pricing";
-import { BRAND, OPERATOR } from "~/data/site";
+import { BRAND } from "~/data/site";
 import { casePath, type Lang, path, t } from "~/i18n";
 import Base from "~/layouts/Base.astro";
 
@@ -32,7 +32,7 @@ const jsonLd: Record<string, unknown>[] = [
     name: `${item.client}: ${copy.title}`,
     description: copy.summary,
     inLanguage: lang,
-    creator: { "@type": "Person", name: OPERATOR },
+    creator: { "@type": "Organization", name: BRAND },
     publisher: { "@id": new URL("/#business", site).href },
     about: { "@type": "Organization", name: item.client },
     url: new URL(casePath(lang, item.slug), site).href,
@@ -46,7 +46,7 @@ const jsonLd: Record<string, unknown>[] = [
           description: copy.summary,
           contentUrl: new URL(item.film.src, site).href,
           duration: `PT${item.film.duration.replace(":", "M")}S`,
-          creator: { "@type": "Person", name: OPERATOR },
+          creator: { "@type": "Organization", name: BRAND },
           publisher: { "@type": "Organization", name: BRAND },
         },
       ]

@@ -222,15 +222,6 @@ function review() {
     }
   };
 
-  // Older comments store Swedish descriptions for targets without page text.
-  function matchesQuote(el, quote) {
-    const current = caption(el);
-    if (current === quote) return true;
-    if (el === heroPoster) return quote === "Startbild och bakgrundsfilm";
-    if (el.closest("[data-drift]")) return quote === current.replace("Archive · photo ", "Bildarkiv · bild ");
-    return el.matches("img") && current === "Photo" && quote === "Bild";
-  }
-
   function show(item) {
     inbox.close();
     if (item.path !== path) {
@@ -241,9 +232,9 @@ function review() {
     const el =
       item.target < 0
         ? null
-        : target && matchesQuote(target, item.quote)
+        : target && caption(target) === item.quote
           ? target
-          : targets.find((node) => matchesQuote(node, item.quote));
+          : targets.find((node) => caption(node) === item.quote);
     // The chosen frame can be offscreen as the archive moves, or in a desktop-only column.
     const drift = el?.closest("[data-drift]");
     if (el) {

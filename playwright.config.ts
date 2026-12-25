@@ -12,7 +12,7 @@ export default defineConfig({
   metadata: { invite },
   workers: 3,
   webServer: {
-    command: `pnpm db:local ${state} && pnpm preview --port 4392 ${state} --log-level warn --var REVIEW_KEY:${invite}`,
+    command: `pnpm db:local ${state} && pnpm exec wrangler dev --config dist/server/wrangler.json --port 4392 ${state} --log-level warn --var REVIEW_KEY:${invite}`,
     url: baseURL,
     timeout: 120000,
   },

@@ -38,11 +38,32 @@ export const POST: APIRoute = async ({ cookies, request, url }) => {
     headers.get("content-type")?.split(";")[0] !== "application/json"
   )
     return reply(403);
-  if (Number(headers.get("content-length") ?? Infinity) > 16384) return reply(413);
+  const maxBytes = 16384;
+  if (Number(headers.get("content-length")) > maxBytes) return reply(413);
   const limiter = await env.REVIEW_LIMITER.limit({ key: headers.get("cf-connecting-ip") || "local" });
   if (!limiter.success) return reply(429);
 
-  const result = feedback.safeParse(await request.json().catch(() => null));
+  // A streaming request may have no Content-Length. Bound the bytes before parsing.
+  const reader = request.body?.getReader();
+  if (!reader) return reply(400);
+  const bytes = new Uint8Array(maxBytes);
+  let length = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (length + value.byteLength > maxBytes) {
+        void reader.cancel().catch(() => {});
+        return reply(413);
+      }
+      bytes.set(value, length);
+      length += value.byteLength;
+    }
+  } catch {
+    return reply(400);
+  }
+  const body = await new Response(bytes.subarray(0, length)).json().catch(() => null);
+  const result = feedback.safeParse(body);
   if (!result.success) return reply(400);
   const data = result.data;
   if (data.action === "login") return reply((await signIn(cookies, data.code)) ? 200 : 401);

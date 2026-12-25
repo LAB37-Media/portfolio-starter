@@ -16,6 +16,12 @@ const columns = [0, 1, 2, 3].map((c) => names.filter((_, i) => i % 4 === c));
 <section class="below-fold panel overflow-hidden [contain-intrinsic-size:auto_1100px]">
   <div class="page flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pt-section">
     <h2 class="display text-h2">{d.home.archiveTitle}</h2>
+    <button hidden type="button" class="press ml-auto size-11 rounded-full bg-surface-2 text-ink hover:bg-surface-2/70"
+      data-drift-toggle data-pause={d.home.pauseArchive} data-resume={d.home.resumeArchive} aria-label={d.home.pauseArchive}>
+      <svg aria-hidden="true" class="mx-auto size-4" viewBox="0 0 16 16" fill="currentColor">
+        <path data-drift-icon d="M3 2h4v12H3zm6 0h4v12H9z" />
+      </svg>
+    </button>
     <a href={`${path(lang, "work")}#arkiv`} class="link inline-flex min-h-11 items-center text-[15px]">
       {d.home.archiveCta}
     </a>
@@ -54,12 +60,12 @@ const columns = [0, 1, 2, 3].map((c) => names.filter((_, i) => i % 4 === c));
   const VEL_DECAY = 0.92;
   const FRAME_MS = 1000 / 60;
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-drift]")) {
     const cols = [...root.querySelectorAll<HTMLElement>("[data-drift-track]")].map((el, i) => ({
       el,
-      speed: reduce ? 0 : (SPEED[i] ?? 0.5),
+      speed: SPEED[i] ?? 0.5,
       start: START_FRAC[i] ?? 0,
       pos: 0,
       half: 0,
@@ -99,18 +105,37 @@ const columns = [0, 1, 2, 3].map((c) => names.filter((_, i) => i % 4 === c));
 
     addEventListener("resize", measure);
     addEventListener("load", measure);
-    if (!reduce) root.addEventListener("wheel", (e) => (vel += -e.deltaY * WHEEL_MULTIPLIER), { passive: true });
+    const button = root.parentElement?.querySelector<HTMLButtonElement>("[data-drift-toggle]");
+    let paused = false;
+    let visible = false;
+    const sync = () => {
+      if (button) button.hidden = reduce.matches;
+      if (visible && !paused && !reduce.matches) {
+        if (!raf) raf = requestAnimationFrame(frame);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = last = vel = 0;
+      }
+    };
+    button?.addEventListener("click", () => {
+      paused = !paused;
+      button.setAttribute("aria-label", (paused ? button.dataset.resume : button.dataset.pause) ?? "");
+      button.querySelector("[data-drift-icon]")?.setAttribute("d",
+        paused ? "M3 1 15 8 3 15Z" : "M3 2h4v12H3zm6 0h4v12H9z");
+      sync();
+    });
+    reduce.addEventListener("change", sync);
+    root.addEventListener("wheel", (e) => {
+      if (raf) vel -= e.deltaY * WHEEL_MULTIPLIER;
+    }, { passive: true });
 
     new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
+      visible = !!entry?.isIntersecting;
+      if (visible) {
         measure();
         place();
-        if (!reduce && !raf) raf = requestAnimationFrame(frame);
-      } else if (raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-        last = 0;
       }
+      sync();
     }).observe(root);
   }
 </script>

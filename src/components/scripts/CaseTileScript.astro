@@ -14,7 +14,7 @@
       const play = () => {
         if (!video.src) video.src = video.dataset.src ?? "";
         video.play().then(
-          () => video.setAttribute("data-playing", ""),
+          () => { if (!video.paused) video.setAttribute("data-playing", ""); },
           () => {},
         );
       };

@@ -33,6 +33,8 @@
     "workTitle": "Selected work",
     "workCta": "All work",
     "archiveTitle": "From the archive",
+    "pauseArchive": "Pause archive",
+    "resumeArchive": "Play archive",
     "archiveCta": "Open archive",
     "usesTitle": "In the studio",
     "uses": [

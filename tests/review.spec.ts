@@ -63,3 +63,21 @@ test("a reviewer can save, resolve and reopen a note without sending an enquiry"
   await expect(page.locator("#review-login")).toBeVisible();
   expect((await page.request.get("/edit/api")).status()).toBe(401);
 });
+
+test("review requests without a declared size are limited while streaming", async ({ baseURL }) => {
+  if (!baseURL) throw new Error("Missing test server URL");
+  const send = (data: string) =>
+    fetch(new URL("/edit/api", baseURL), {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: new URL(baseURL).origin },
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode(data));
+          controller.close();
+        },
+      }),
+      duplex: "half",
+    } as RequestInit);
+  expect((await send(JSON.stringify({ action: "logout" }))).status).toBe(200);
+  expect((await send(" ".repeat(16385))).status).toBe(413);
+});

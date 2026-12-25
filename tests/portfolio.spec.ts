@@ -62,3 +62,26 @@ test("all film links resolve to playable media files", async ({ page, request })
   }
   expect(seen.size).toBeGreaterThanOrEqual(5);
 });
+
+test("the archive stays paused after scrolling away and respects reduced motion", async ({ page }) => {
+  await page.goto("/en");
+  const control = page.locator("[data-drift-toggle]");
+  await control.click();
+  await expect(control).toHaveAccessibleName("Play archive");
+  const position = () =>
+    page
+      .locator("[data-drift-track]")
+      .first()
+      .evaluate((el) => el.style.transform);
+  const before = await position();
+  await page.locator("h1").scrollIntoViewIfNeeded();
+  await control.scrollIntoViewIfNeeded();
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  );
+  expect(await position()).toBe(before);
+  await control.click();
+  await expect.poll(position).not.toBe(before);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(control).toBeHidden();
+});

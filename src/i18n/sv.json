@@ -33,6 +33,8 @@
     "workTitle": "Utvalda arbeten",
     "workCta": "Alla arbeten",
     "archiveTitle": "Ur arkivet",
+    "pauseArchive": "Pausa bildflödet",
+    "resumeArchive": "Starta bildflödet",
     "archiveCta": "Öppna arkivet",
     "usesTitle": "I studion",
     "uses": [

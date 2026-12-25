@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import SiteFooter from "~/components/site/SiteFooter.astro";
 import SiteHeader from "~/components/site/SiteHeader.astro";
+import TemplateTools from "~/components/site/TemplateTools.astro";
 import { business } from "~/data/schema";
 import { BRAND, DEMO_ORIGIN } from "~/data/site";
 import { DEFAULT_LANG, type Lang, LOCALE_TAG, LOCALES, path, type RouteKey } from "~/i18n";
@@ -68,6 +69,7 @@ const href = (l: Lang) => new URL(pathIn(l), site).href;
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 
     <meta name="theme-color" content="#000000" />
+    {demo && <link rel="stylesheet" href="/review.css" />}
   </head>
   <body class="min-h-dvh overflow-x-clip bg-canvas text-body">
     <!-- The page is a stack of rounded panels on the black canvas, one gutter apart. -->
@@ -77,6 +79,7 @@ const href = (l: Lang) => new URL(pathIn(l), site).href;
       <slot />
     </main>
     <SiteFooter lang={lang} />
+    {demo && !noindex && <TemplateTools lang={lang} />}
 
   </body>
 </html>

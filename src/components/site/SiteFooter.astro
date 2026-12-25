@@ -31,6 +31,7 @@ const row =
         <h2 class="label mb-3">{demo ? d.footer.template : d.footer.contact}</h2>
         <ul class:list={["text-[15px] text-ink-muted", row]}>
           <li><a href={demo ? REPOSITORY : `mailto:${CONTACT.email}`} class="link">{demo ? "GitHub ↗" : CONTACT.email}</a></li>
+          {demo && <li><a data-demo-entry href="?review=1" class="link">{lang === "en" ? "Try feedback" : "Testa feedback"}</a></li>}
           {CONTACT.phone && <li><a href={`tel:${CONTACT.phone}`} class="link">{CONTACT.phoneDisplay}</a></li>}
         </ul>
       </div>

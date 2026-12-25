@@ -1,10 +1,11 @@
 {
-  "name": "portfolio-starter",
-  "version": "0.1.0",
+  "name": "phase",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "demo:check": "node demo/build.mjs && playwright test --config demo/playwright.config.ts",
     "build": "astro build",
     "preview": "wrangler dev --config dist/server/wrangler.json",
     "typecheck": "wrangler types && astro check",

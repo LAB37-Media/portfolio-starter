@@ -18,9 +18,9 @@ Use H.264 MP4s in [public/video](../public/video). Each motion project has a ful
 
 ## Static demo
 
-The [Phase Studio demo](https://portfolio.lab37.io/en) uses `PORTFOLIO_DEMO=1 pnpm check`. This builds the pages with the demo URLs, hides the sample email address, disables email delivery and asks search engines to skip the site.
+Run `pnpm demo:check` to build and test the [Phase Studio demo](https://portfolio.lab37.io/en). This builds the pages with the demo URLs, hides the sample email address, disables email delivery and asks search engines to skip the site.
 
-For the demo, publish only `dist/client` as static assets. Append `review.js` and `review.css` on separate lines in `dist/client/.assetsignore`. Use a separate Worker with no server entry point or database. The regular deployment below includes the private review service.
+The demo build excludes the private API client and uses the Phase social card. The [feedback walkthrough](https://portfolio.lab37.io/en/work/tide?review=1) stores notes in session storage. Clear the notes from the Comments dialog. The [demo configuration](../demo/wrangler.jsonc) serves static files without a server entry point or database. Run `pnpm check` again before previewing your own site. The regular deployment below includes the private review service.
 
 ## Publish on Cloudflare Workers
 
